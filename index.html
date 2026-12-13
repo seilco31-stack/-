@@ -4,6 +4,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1428">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="믿음의 영웅들">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
@@ -629,6 +635,15 @@ body.lobby-on #title{visibility:hidden}
 .bk-msg{font-size:14px;color:#ffe2a0;margin-top:10px;min-height:20px}
 @media (max-width:900px){.mp-skin{grid-template-columns:1fr}.sk-heroes{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}.sk-h{flex:0 0 auto;gap:8px}.sk-prev canvas{width:130px}}
 @media (max-height:560px){.mp-box{max-height:calc(100dvh - 12px)}.mpanel{padding:6px}.mp-head{padding:8px 12px}.mp-head h2{font-size:19px}.mp-body{padding:10px 12px}.mp-x{width:38px;height:38px}.mp-skin{grid-template-columns:150px 200px minmax(0,1fr)}.sk-prev canvas{width:110px}}
+
+/* ---- 홈 화면 설치 버튼(로비 위쪽 칩) + 아이폰 안내 ---- */
+#pwa-btn{cursor:pointer;color:#f0d890;font-weight:700;min-height:40px}
+#pwa-btn[hidden],#pwa-tip[hidden]{display:none}
+#pwa-btn:focus-visible{outline:2px solid #ffd56a;outline-offset:2px}
+#pwa-tip{position:fixed;z-index:45;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);width:min(360px,calc(100% - 32px));box-sizing:border-box;padding:16px 18px;background:rgba(10,14,28,.97);border:1px solid #b8955a;color:#ece7da;font-family:var(--f-ui);box-shadow:0 10px 30px rgba(0,0,0,.7);word-break:keep-all}
+#pwa-tip b{display:block;color:#f0d890;font-size:16px;margin-bottom:6px}
+#pwa-tip p{margin:0 0 12px;font-size:14px;line-height:1.7}
+#pwa-tip .btn{width:100%;box-sizing:border-box}
 
 </style>
 
@@ -14001,7 +14016,7 @@ stageSteps({
 });
 
 stageApply();
-const NEWS={"ver":"2026-12-13d","title":"업데이트 소식","date":"2026년 12월 13일","items":[{"h":"폰·태블릿 화면 맞춤과 부드러움","t":"아이폰 SE부터 Pro Max, 갤럭시 S·A·플립·폴드, 아이패드·갤럭시탭, PC까지 화면 31가지로 확인했어요. 세로 폰에서 지명 글자가 임무 창과 겹치던 것, 가로 아이폰에서 '자동 저장' 표시가 겹치던 것, 긴 폰에서 위아래가 까맣게 비던 것을 고쳤어요. 느린 기기에서는 화질을 스스로 조절해 더 부드럽게 움직여요."},{"h":"목소리를 인물에 맞게 다시 맞췄어요","t":"예수님 목소리를 따뜻하고 차분한 높이로 바꿨어요. 지나치게 낮던 목소리들을 올리고, 같은 인물은 어느 이야기에서나 같은 목소리로 나오게 했어요."},{"h":"새 로비 화면과 모으는 재미","t":"첫 화면이 로비로 바뀌었어요. 달란트를 모아 스킨(124가지), 말씀 카드(성경 66권), 인물 카드를 모으고, 도전과제 50개와 새 미니게임 3개(말씀 순서 맞추기, 성경 퀴즈, 방주 동물 짝 찾기)를 즐겨 보세요. 매일 '오늘의 말씀'도 받을 수 있어요."},{"h":"저장 백업","t":"상점의 '저장 백업'에서 코드를 복사해 두면 다른 기기로 진행을 옮길 수 있어요. 로그인은 필요 없어요."},{"h":"새 인물 6명이 들어왔어요","t":"드보라, 사무엘, 엘리사, 예레미야, 세례 요한, 베드로. 인물마다 3장씩, 모두 18장이 새로 생겼어요. 이제 30명, 90장이에요."},{"h":"역사 모드에도 성경 순서대로","t":"드보라는 기드온 앞, 사무엘은 한나 다음, 엘리사는 엘리야 다음, 예레미야는 다니엘 앞, 세례 요한은 신약의 처음, 베드로는 예수님 다음에 이어져요."},{"h":"인물 목록을 성경 순서로","t":"인물 모드의 목록도 아담부터 성경 순서로 정리했어요. 새 인물에는 NEW 표시가 붙어 있어요."},{"h":"지난번에 고친 것","t":"아담 이야기에서 창조가 날마다 순서대로 보여요. 대사 줄이 흔들리지 않고, 성우 목소리와 효과음이 겹치지 않게 다듬었어요."}],"newHeroes":["deborah","samuel","elisha","jeremiah","baptist","peter"]};
+const NEWS={"ver":"2026-12-13e","title":"업데이트 소식","date":"2026년 12월 13일","items":[{"h":"홈 화면에 설치해서 앱처럼","t":"로비 위쪽의 '설치' 버튼을 누르면 홈 화면에 아이콘이 생기고, 주소창 없이 전체 화면으로 열려요. 아이폰은 Safari의 공유 버튼에서 '홈 화면에 추가'를 누르면 돼요. 업데이트는 지금처럼 자동으로 받아요."},{"h":"폰·태블릿 화면 맞춤과 부드러움","t":"아이폰 SE부터 Pro Max, 갤럭시 S·A·플립·폴드, 아이패드·갤럭시탭, PC까지 화면 31가지로 확인했어요. 세로 폰에서 지명 글자가 임무 창과 겹치던 것, 가로 아이폰에서 '자동 저장' 표시가 겹치던 것, 긴 폰에서 위아래가 까맣게 비던 것을 고쳤어요. 느린 기기에서는 화질을 스스로 조절해 더 부드럽게 움직여요."},{"h":"목소리를 인물에 맞게 다시 맞췄어요","t":"예수님 목소리를 따뜻하고 차분한 높이로 바꿨어요. 지나치게 낮던 목소리들을 올리고, 같은 인물은 어느 이야기에서나 같은 목소리로 나오게 했어요."},{"h":"새 로비 화면과 모으는 재미","t":"첫 화면이 로비로 바뀌었어요. 달란트를 모아 스킨(124가지), 말씀 카드(성경 66권), 인물 카드를 모으고, 도전과제 50개와 새 미니게임 3개(말씀 순서 맞추기, 성경 퀴즈, 방주 동물 짝 찾기)를 즐겨 보세요. 매일 '오늘의 말씀'도 받을 수 있어요."},{"h":"저장 백업","t":"상점의 '저장 백업'에서 코드를 복사해 두면 다른 기기로 진행을 옮길 수 있어요. 로그인은 필요 없어요."},{"h":"새 인물 6명이 들어왔어요","t":"드보라, 사무엘, 엘리사, 예레미야, 세례 요한, 베드로. 인물마다 3장씩, 모두 18장이 새로 생겼어요. 이제 30명, 90장이에요."},{"h":"역사 모드에도 성경 순서대로","t":"드보라는 기드온 앞, 사무엘은 한나 다음, 엘리사는 엘리야 다음, 예레미야는 다니엘 앞, 세례 요한은 신약의 처음, 베드로는 예수님 다음에 이어져요."},{"h":"인물 목록을 성경 순서로","t":"인물 모드의 목록도 아담부터 성경 순서로 정리했어요. 새 인물에는 NEW 표시가 붙어 있어요."},{"h":"지난번에 고친 것","t":"아담 이야기에서 창조가 날마다 순서대로 보여요. 대사 줄이 흔들리지 않고, 성우 목소리와 효과음이 겹치지 않게 다듬었어요."}],"newHeroes":["deborah","samuel","elisha","jeremiah","baptist","peter"]};
 const FB_CFG=null;
 /* ================= extra: 창조 장면 연출 + 평가 창 ================= */
 /* --- 창조 연출: 에덴 무대 위에 덮개를 그려, 날마다 한 겹씩 드러낸다 --- */
@@ -14511,6 +14526,25 @@ let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{update(dt);render();if(G.scene!=='title'){updateHUD();drawMini();}}catch(err){console.error(err);}
   if(AC&&AC.state==='running'){try{musicUpdate();ambUpdate(dt);}catch(err){console.error(err);}}
   requestAnimationFrame(frame);}
+/* ================= pwa: 홈 화면 설치 (2026-12-13) ================= */
+(function(){
+  const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;}catch(e){return false;}};
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+  const b=document.createElement('button');b.id='pwa-btn';b.type='button';b.hidden=true;b.className='lb-chip';b.textContent='⬇ 설치';b.setAttribute('aria-label','홈 화면에 설치');{const ch=document.querySelector('#lobby .lb-chips,.lobby .lb-chips');const st=document.getElementById('lb-set');if(ch&&st)ch.insertBefore(b,st);else document.body.appendChild(b);}
+  const tip=document.createElement('div');tip.id='pwa-tip';tip.hidden=true;tip.setAttribute('role','dialog');tip.setAttribute('aria-label','홈 화면에 설치하는 방법');document.body.appendChild(tip);
+  let ev=null;const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  const show=()=>{b.hidden=standalone()||!(ev||ios);};
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;show();});
+  window.addEventListener('appinstalled',()=>{ev=null;b.hidden=true;});
+  show();
+  b.addEventListener('click',()=>{
+    if(ev){ev.prompt();ev.userChoice.then(()=>{ev=null;show();}).catch(()=>{});return;}
+    tip.textContent='';const h=document.createElement('b');h.textContent='홈 화면에 설치하기';const p=document.createElement('p');
+    p.textContent='① Safari 아래(아이패드는 위)의 공유 버튼 □↑ 을 누르고 ② "홈 화면에 추가"를 고른 뒤 ③ "추가"를 누르세요. 홈 화면의 아이콘으로 열면 주소창 없이 앱처럼 열려요.';
+    const x=document.createElement('button');x.type='button';x.className='btn';x.textContent='알겠어요';x.addEventListener('click',()=>{tip.hidden=true;});
+    tip.append(h,p,x);tip.hidden=false;x.focus();});
+})();
+
 requestAnimationFrame(frame);
 })();
 </script>
