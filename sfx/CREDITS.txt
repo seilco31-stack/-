@@ -1,0 +1,200 @@
+효과음 출처 (src/sfx/make.py로 만든 sfx/*.mp3). 모두 CC0(저작권 없이 자유 사용) 녹음이거나 직접 합성한 소리.
+
+[Freesound 녹음: ESC-50 묶음에서 원작자가 CC0로 공개한 것만 골라 씀]
+- lamb: sheep pasture.wav / odilonmarcenaro / http://www.freesound.org/people/odilonmarcenaro/sounds/121951/ / CC0
+- baby: Crying newborn baby child 3.WAV / the_yura / http://www.freesound.org/people/the_yura/sounds/211527/ / CC0
+- rain, storm: medium heavey rain.wav / Walter_Odington / http://www.freesound.org/people/Walter_Odington/sounds/26222/ / CC0
+- laugh: laughter.wav / sagetyrtle / http://www.freesound.org/people/sagetyrtle/sounds/33658/ / CC0
+- flies: flys-I.wav / galeku / http://www.freesound.org/people/galeku/sounds/46938/ / CC0
+- drink: gulps.wav / SGAK / http://www.freesound.org/people/SGAK/sounds/87565/ / CC0
+- birds: Song thrush (pevchiy drozd) / urupin / http://www.freesound.org/people/urupin/sounds/122616/ / CC0
+- storm, waves: EXT RED SEA.wav / vhlam / http://www.freesound.org/people/vhlam/sounds/133863/ / CC0
+- knock: Knocking on a Door / thecluegeek / http://www.freesound.org/people/thecluegeek/sounds/140841/ / CC0
+- saw: saw_lumber.wav / vibe_crc / http://www.freesound.org/people/vibe_crc/sounds/59321/ / CC0
+- wind, windsoft: winter wind 01a.aiff / klangfabrik / http://www.freesound.org/people/klangfabrik/sounds/117504/ / CC0
+- laugh: Male Laughter.wav / Eneasz / http://www.freesound.org/people/Eneasz/sounds/119459/ / CC0
+- crickets: Crickets / thedogryan420 / http://www.freesound.org/people/thedogryan420/sounds/146033/ / CC0
+- cow: Cow mooing in south of France (Limousin) / felix.blume / http://www.freesound.org/people/felix.blume/sounds/163727/ / CC0
+- drip: Water_dripping_echoing.wav / Adam_N / http://www.freesound.org/people/Adam_N/sounds/166326/ / CC0
+- thunder: Thunder.wav / chrscrwfrd18 / http://www.freesound.org/people/chrscrwfrd18/sounds/156993/ / CC0
+- hail: Heavy rain.wav / reelworldstudio / http://www.freesound.org/people/reelworldstudio/sounds/161127/ / CC0
+- thunderfar: 20120720Thunder.wav / daveincamas / http://www.freesound.org/people/daveincamas/sounds/161519/ / CC0
+- kidlaugh: Young girl laughing uncontrollably.mp3 / caculo / http://www.freesound.org/people/caculo/sounds/164243/ / CC0
+- pour: Pouring water 1 / DSPena / http://www.freesound.org/people/DSPena/sounds/168868/ / CC0
+- plunge: 120115_05 stones drop bath.WAV / toiletrolltube / http://www.freesound.org/people/toiletrolltube/sounds/174797/ / CC0
+- fire, ignite, bigfire: Fire Crackling 01.wav / kingsrow / http://www.freesound.org/people/kingsrow/sounds/181563/ / CC0
+- crow: crow 1 / pepv / http://www.freesound.org/people/pepv/sounds/188287/ / CC0
+- sleep: man_breathing_asleep.wav / harleto / http://www.freesound.org/people/harleto/sounds/207116/ / CC0
+- gale, storm: roaring wind.aiff / klangfabrik / http://www.freesound.org/people/klangfabrik/sounds/117773/ / CC0
+- bigfire: Burning Fire / Vurca / http://www.freesound.org/people/Vurca/sounds/189212/ / CC0
+- shipcreak: Creaking pier / morosopher / http://www.freesound.org/people/morosopher/sounds/191497/ / CC0
+- sheep: Sheep_in_field.aiff / zwier / http://www.freesound.org/people/zwier/sounds/200329/ / CC0
+- clap: cheering and clapping crowd 2 / AlaskaRobotics / http://www.freesound.org/people/AlaskaRobotics/sounds/221567/ / CC0
+- cheer, shout: cheering and clapping crowd 1 / AlaskaRobotics / http://www.freesound.org/people/AlaskaRobotics/sounds/221568/ / CC0
+- sneeze7: Girly sneeze / ahjteam / http://www.freesound.org/people/ahjteam/sounds/221593/ / CC0
+- rooster: Rooster - Crow 2 - 96kHz.wav / JarredGibb / http://www.freesound.org/people/JarredGibb/sounds/233160/ / CC0
+
+[free-sfx-library (github.com/Robj1925/free-sfx-library, 813cc8a): 전부 CC0. Kenney, Ben Burnes, lavender.pet, plinkfx(Maximilian Feix), sfx-kit(Wyzowl), Stargate/Karoryfer/Sam Gossner, garsipal 등]
+- lavender-cc0-sounds/100-CC0-SFX/paper_02.ogg: scroll
+- lavender-cc0-sounds/100-CC0-SFX/pot_01.ogg: pot
+- lavender-cc0-sounds/100-CC0-SFX/pot_02.ogg: pot
+- lavender-cc0-sounds/100-CC0-SFX/slam_02.ogg: thud
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/lock_open_01.ogg: gateopen
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_close_01.ogg: gate
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_01.ogg: spear
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_03.ogg: clash
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_breaking_01.ogg: woodbreak
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_01.ogg: chop
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_02.ogg: chop
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_03.ogg: chop
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_04.ogg: treefall, snap
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_falling_01.ogg: tables
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_falling_02.ogg: wood
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_falling_03.ogg: wood
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_falling_04.ogg: woodbreak, wood
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_falling_05.ogg: treefall, woodbreak, wood, tables
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hammer_01.ogg: hammer
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_01.ogg: bow
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_03.ogg: hammer, spear
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_04.ogg: hammer
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_05.ogg: hoof, chariot
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_07.ogg: hoof, chariot, donkey
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_08.ogg: hoof, chariot, donkey
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_09.ogg: chop
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_misc_06.ogg: loom
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_misc_07.ogg: loom
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_slam_01.ogg: tables
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_slam_04.ogg: tables
+- lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_squeak_01.ogg: chariot
+- lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_air_01.ogg: treefall
+- lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_footstep_01.ogg: snake, steps, run, march
+- lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_footstep_02.ogg: steps, run, march
+- lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_stones_01.ogg: hail, dig
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/loop_bubbles_02.ogg: bubble
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/loop_bubbles_1.ogg: plunge, whale
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/loop_water_02.ogg: river
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/slime_04.ogg: fish
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/slime_09.ogg: mud
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/slime_13.ogg: fish, mud
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_01.ogg: splash
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_02.ogg: fish
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_04.ogg: plunge
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_07.ogg: plunge, net
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_08.ogg: fish, oar
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_09.ogg: fish
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_10.ogg: fish
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_11.ogg: splash, oar
+- lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_12.ogg: net
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_falling_04.ogg: treefall
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_01.ogg: pots
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_02.ogg: pots
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_03.ogg: pots
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_04.ogg: pots
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_05.ogg: pots
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_06.ogg: pots
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_hit_06.ogg: stonehit
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_hit_07.ogg: clash
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_metal_falling_01.ogg: bodyfall, chaindrop
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_01.ogg: collapse
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_02.ogg: collapse
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_03.ogg: pots
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_01.ogg: quake, collapse
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_02.ogg: bodyfall, slide, mill
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_03.ogg: quake, collapse
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_09.ogg: collapse
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_hit_01.ogg: hail, stonehit
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_wood_breaking_03.ogg: treefall, woodbreak
+- lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_wood_breaking_04.ogg: snap
+- lavender-cc0-sounds/80-CC0-RPG-SFX/blade_01.ogg: clash
+- lavender-cc0-sounds/80-CC0-RPG-SFX/blade_03.ogg: clash
+- lavender-cc0-sounds/80-CC0-RPG-SFX/chain_01.ogg: march
+- lavender-cc0-sounds/80-CC0-RPG-SFX/chain_02.ogg: chain
+- lavender-cc0-sounds/80-CC0-RPG-SFX/chain_03.ogg: chain, chaindrop
+- lavender-cc0-sounds/80-CC0-RPG-SFX/creature_monster_03.ogg: growl
+- lavender-cc0-sounds/80-CC0-RPG-SFX/creature_roar_03.ogg: lion
+- lavender-cc0-sounds/80-CC0-RPG-SFX/item_coins_04.ogg: coins
+- lavender-cc0-sounds/80-CC0-RPG-SFX/item_stone_01.ogg: stone, stones, slide, mill
+- lavender-cc0-sounds/80-CC0-RPG-SFX/item_stone_02.ogg: hail
+- lavender-cc0-sounds/80-CC0-RPG-SFX/item_stone_04.ogg: hail
+- lavender-cc0-sounds/80-CC0-RPG-SFX/metal_01.ogg: clash
+- lavender-cc0-sounds/80-CC0-RPG-SFX/metal_02.ogg: clash
+- lavender-cc0-sounds/80-CC0-RPG-SFX/spell_fire_03.ogg: ignite
+- lavender-cc0-sounds/80-CC0-RPG-SFX/spell_fire_05.ogg: bigfire
+- lavender-cc0-sounds/80-CC0-RPG-SFX/spell_fire_07.ogg: ignite
+- lavender-cc0-sounds/80-CC0-RPG-SFX/stones_01.ogg: quake, collapse, stones, slide, mill, dig
+- lavender-cc0-sounds/80-CC0-RPG-SFX/stones_02.ogg: collapse, stones, slide, mill, dig
+- lavender-cc0-sounds/80-CC0-RPG-SFX/stones_03.ogg: quake, collapse, dig
+- lavender-cc0-sounds/80-CC0-RPG-SFX/stones_04.ogg: stone
+- lavender-cc0-sounds/80-CC0-creature-SFX/eat_01.ogg: eat
+- lavender-cc0-sounds/80-CC0-creature-SFX/eat_02.ogg: eat
+- lavender-cc0-sounds/80-CC0-creature-sfx-2/grunt_07.ogg: growl
+- lavender-cc0-sounds/80-CC0-creature-sfx-2/grunt_09.ogg: growl
+- lavender-cc0-sounds/80-CC0-creature-sfx-2/roar_05.ogg: lion
+- lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Unsheath 1.wav: sword
+- lavender-cc0-sounds/bb - Books Paper Writing (Jan 2021)/Page Turn 3.wav: scroll
+- lavender-cc0-sounds/bb - Books Paper Writing (Jan 2021)/Pen Writing 3.wav: write
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/beltHandle1.ogg: rope
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/bookPlace2.ogg: seal
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/chop.ogg: chop
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth1.ogg: net, tear, cloth
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth2.ogg: snap, grain
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth3.ogg: thud, cloth, grain
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth4.ogg: wings, cloth, loom, shear
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/clothBelt2.ogg: rope
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/creak1.ogg: woodbreak, rope, door, gateopen
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/creak2.ogg: oar, gate, gateopen
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/creak3.ogg: rope, spear, bow, tables
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/doorClose_4.ogg: gate
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/doorOpen_2.ogg: door
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/dropLeather.ogg: leather
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep00.ogg: steps, march, donkey, camels
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep01.ogg: run, march, donkey, camels
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep02.ogg: steps, run, march, donkey, camels
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep03.ogg: run, march, donkey, camels
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep04.ogg: march, hoof, chariot, donkey, camels
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep05.ogg: run, march, hoof, chariot, donkey, camels
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep06.ogg: steps, run, march, hoof, chariot, donkey
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep07.ogg: steps, march, donkey
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep08.ogg: march
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/footstep09.ogg: run, march, hoof, chariot
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/handleCoins.ogg: coins
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather.ogg: march, leather, seal
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather2.ogg: rope, leather
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/knifeSlice.ogg: shear
+- lavender-cc0-sounds/kenney_rpgaudio/Audio/knifeSlice2.ogg: shear
+- plinkfx/creature/bat-flap-1.wav: wings
+- plinkfx/creature/bat-flap-2.wav: wings
+- plinkfx/creature/bat-flap-4.wav: wings
+- plinkfx/farm/dig-1.wav: dig
+- plinkfx/farm/dig-2.wav: dig
+- plinkfx/farm/dig-3.wav: dig
+- plinkfx/farm/fishing-cast-1.wav: net
+- plinkfx/hit/body-fall-1.wav: bodyfall
+- plinkfx/horror/chains-rattle-1.wav: chain
+- plinkfx/nature/frog-croak-1.wav: frogs
+- plinkfx/nature/frog-croak-2.wav: frogs
+- plinkfx/nature/frog-croak-3.wav: frogs
+- plinkfx/nature/frog-croak-4.wav: frogs
+- plinkfx/nature/leaf-rustle-1.wav: leaves
+- plinkfx/nature/leaf-rustle-3.wav: leaves
+- plinkfx/nature/leaf-rustle-4.wav: leaves
+- plinkfx/shoot/bow-twang-1.wav: bow
+- plinkfx/world/pot-break-1.wav: pots
+- plinkfx/world/pot-break-2.wav: pots
+- plinkfx/world/pot-break-3.wav: pots
+- plinkfx/world/pot-break-4.wav: pots
+- plinkfx/world/whoosh-1.wav: stonehit, spear, bow
+- sfx-kit/cinematic-hits/cinematic-slam-big.wav: collapse, treefall
+- sfx-kit/cinematic-hits/cinematic-thunder-big.wav: thunder
+- soundkit/sfx/cover-paper-tear-1.wav: tear
+- stargate-sample-pack/karoryfer/percussion/bones_down.wav: bones
+- stargate-sample-pack/karoryfer/percussion/canvas_head_drum_with_jingles_14.wav: tamb
+- stargate-sample-pack/karoryfer/percussion/chain_drop.wav: chaindrop
+- stargate-sample-pack/karoryfer/percussion/medieval_drum_24.wav: quake
+- stargate-sample-pack/karoryfer/percussion/sword.wav: clash
+- stargate-sample-pack/sgossner/VCSO-2-CE/Percussion/Anvil_Hit1_v1_Sum.wav: anvil
+- stargate-sample-pack/sgossner/VCSO-2-CE/Percussion/Anvil_Hit1_v2_Sum.wav: anvil
+- stargate-sample-pack/sgossner/VCSO-2-CE/Percussion/BellTree_Stroke1_v1_Sum.wav: holy
+- stargate-sample-pack/sgossner/VCSO-2-CE/Percussion/gongHit_f.wav: gong
+
+[직접 합성] dove, locust, murmur, heart, shofar, harp
