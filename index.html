@@ -653,6 +653,21 @@ body.lobby-on #title{visibility:hidden}
 @media (max-width:900px){.mp-skin{grid-template-columns:1fr}.sk-heroes{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}.sk-h{flex:0 0 auto;gap:8px}.sk-prev canvas{width:130px}}
 @media (max-height:560px){.mp-box{max-height:calc(100dvh - 12px)}.mpanel{padding:6px}.mp-head{padding:8px 12px}.mp-head h2{font-size:19px}.mp-body{padding:10px 12px}.mp-x{width:38px;height:38px}.mp-skin{grid-template-columns:150px 200px minmax(0,1fr)}.sk-prev canvas{width:110px}}
 
+/* --- 영상관 --- */
+.vd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.vd{display:flex;flex-direction:column;gap:4px;padding:0 0 12px;text-align:left;cursor:pointer;color:#f1e8d2;background:rgba(10,13,20,.78);border:1px solid #6d5a34;border-radius:8px;overflow:hidden;font-family:var(--f-ui)}
+.vd:not(:disabled):hover,.vd:focus-visible{border-color:#e8c27a;outline:none;box-shadow:0 0 0 1px #e8c27a}
+.vd-img{position:relative;aspect-ratio:16/9;width:100%;background:#0a0c12;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.vd-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vd-play{position:relative;width:48px;height:48px;border-radius:50%;background:rgba(8,6,4,.66);border:1px solid rgba(255,240,205,.6);display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:4px;box-sizing:border-box}
+.vd-t{padding:0 14px;font:700 17px/1.4 var(--f-display)}
+.vd-r{padding:0 14px;font-size:13.5px;line-height:1.5;color:#d8d0bc}
+.vd.lock{cursor:default;border-color:#3a3f4c}.vd.lock .vd-t{color:#b9b2a2}.vd-lock{font-size:14px;color:#b9b2a2;border:1px solid #4a4f5c;border-radius:14px;padding:4px 14px}
+.vd-r,.vd-t{word-break:keep-all}
+/* 메뉴가 늘어 낮은 PC 화면(노트북)에서 아래 기록과 겹치지 않게 두 줄로 */
+@media (min-width:861px) and (min-height:561px) and (max-height:820px){.lb-menu{display:grid;grid-template-columns:1fr 1fr}.lb-main{grid-column:1/-1}.lb-mr{display:none}}
+.lb-mi:last-child:nth-child(even){grid-column:1/-1}
+
 /* ---- 홈 화면 설치 버튼(로비 위쪽 칩) + 아이폰 안내 ---- */
 #pwa-btn{cursor:pointer;color:#f0d890;font-weight:700;min-height:40px}
 #pwa-btn[hidden],#pwa-tip[hidden]{display:none}
@@ -14033,7 +14048,7 @@ stageSteps({
 });
 
 stageApply();
-const NEWS={"ver":"2026-12-22c","title":"업데이트 소식","date":"2026년 12월 22일","items":[{"h":"주요 장면이 영상으로 나와요","t":"다윗 1장에서 골리앗을 쓰러뜨리면, 다윗이 물매를 돌려 돌을 던지는 장면이 영상으로 나와요. '건너뛰기' 버튼이나 스페이스바로 넘길 수 있어요. 다른 인물의 주요 장면도 차례로 넣을 예정이에요."},{"h":"인물이 나이를 먹으면 목소리도 바뀌어요","t":"소년 다윗, 어린 시절과 중년·노년의 사무엘, 소년 이삭과 눈이 어두워진 노년의 이삭, 늙은 야곱·아브라함·여호수아·다니엘·바울·예레미야까지, 이야기 속 나이에 맞는 목소리로 다시 녹음했어요."},{"h":"중요한 장면의 연기를 다시 했어요","t":"국어책 읽듯 밋밋하던 외침과 고백, 갑자기 튀던 해설을 다시 녹음했어요. '속으로', '울며' 같은 지문을 목소리가 소리 내어 읽던 것도 모두 고쳤어요."},{"h":"인물 성격에 맞게 목소리를 다시 맞췄어요","t":"인물마다 나이와 성격을 정리하고 목소리 높낮이를 재서 다시 배역했어요. 삼손은 굵고 힘 있게, 노년의 사무엘은 깊고 묵직하게, 어린 사무엘은 아이 목소리로, 한나는 차분한 어른 목소리로, 천사는 맑고 단정한 목소리로 바뀌었어요. 엘리사·솔로몬·여호수아·세례 요한 등 82곳을 고쳤고, 한 이야기 안에서 서로 다른 사람이 같은 목소리로 들리던 것도 정리했어요."},{"h":"성우 목소리가 완전히 새로워졌어요","t":"모든 대사(약 3,100줄)를 감정 연기를 하는 AI 성우 목소리로 다시 녹음했어요. 해설은 깊고 힘 있는 목소리로, 하나님의 음성은 성전에 울리듯 낮고 웅장하게, 예수님은 따뜻하고 무게 있는 목소리로 바꿨어요. 인물마다 한 목소리를 끝까지 써서 누가 말하는지 바로 알 수 있어요."},{"h":"전체 화면과 대화 건너뛰기","t":"로비 위쪽과 설정 창에 '전체 화면' 버튼이 생겼어요(PC는 F11도 돼요). 스페이스바나 '건너뛰기' 버튼을 누르면 대화를 통째로 건너뛰어요. 건너뛰기 버튼은 이제 모든 대화에 나와요. 한 줄씩 넘길 때는 Enter 키나 화면을 누르면 되고, 성우 목소리가 나오는 중에도 바로 넘어가요."},{"h":"홈 화면에 설치해서 앱처럼","t":"로비 위쪽의 '설치' 버튼을 누르면 홈 화면에 아이콘이 생기고, 주소창 없이 전체 화면으로 열려요. 아이폰은 Safari의 공유 버튼에서 '홈 화면에 추가'를 누르면 돼요. 업데이트는 지금처럼 자동으로 받아요."},{"h":"폰·태블릿 화면 맞춤과 부드러움","t":"아이폰 SE부터 Pro Max, 갤럭시 S·A·플립·폴드, 아이패드·갤럭시탭, PC까지 화면 31가지로 확인했어요. 세로 폰에서 지명 글자가 임무 창과 겹치던 것, 가로 아이폰에서 '자동 저장' 표시가 겹치던 것, 긴 폰에서 위아래가 까맣게 비던 것을 고쳤어요. 느린 기기에서는 화질을 스스로 조절해 더 부드럽게 움직여요."},{"h":"목소리를 인물에 맞게 다시 맞췄어요","t":"예수님 목소리를 따뜻하고 차분한 높이로 바꿨어요. 지나치게 낮던 목소리들을 올리고, 같은 인물은 어느 이야기에서나 같은 목소리로 나오게 했어요."},{"h":"새 로비 화면과 모으는 재미","t":"첫 화면이 로비로 바뀌었어요. 달란트를 모아 스킨(124가지), 말씀 카드(성경 66권), 인물 카드를 모으고, 도전과제 50개와 새 미니게임 3개(말씀 순서 맞추기, 성경 퀴즈, 방주 동물 짝 찾기)를 즐겨 보세요. 매일 '오늘의 말씀'도 받을 수 있어요."},{"h":"저장 백업","t":"상점의 '저장 백업'에서 코드를 복사해 두면 다른 기기로 진행을 옮길 수 있어요. 로그인은 필요 없어요."},{"h":"새 인물 6명이 들어왔어요","t":"드보라, 사무엘, 엘리사, 예레미야, 세례 요한, 베드로. 인물마다 3장씩, 모두 18장이 새로 생겼어요. 이제 30명, 90장이에요."},{"h":"역사 모드에도 성경 순서대로","t":"드보라는 기드온 앞, 사무엘은 한나 다음, 엘리사는 엘리야 다음, 예레미야는 다니엘 앞, 세례 요한은 신약의 처음, 베드로는 예수님 다음에 이어져요."},{"h":"인물 목록을 성경 순서로","t":"인물 모드의 목록도 아담부터 성경 순서로 정리했어요. 새 인물에는 NEW 표시가 붙어 있어요."},{"h":"지난번에 고친 것","t":"아담 이야기에서 창조가 날마다 순서대로 보여요. 대사 줄이 흔들리지 않고, 성우 목소리와 효과음이 겹치지 않게 다듬었어요."}],"newHeroes":["deborah","samuel","elisha","jeremiah","baptist","peter"]};
+const NEWS={"ver":"2026-12-22d","title":"업데이트 소식","date":"2026년 12월 22일","items":[{"h":"주요 장면이 영상으로 나와요","t":"다윗 1장에서 골리앗을 쓰러뜨리면, 다윗이 물매를 돌려 돌을 던지는 장면이 영상으로 나와요. '건너뛰기' 버튼이나 스페이스바로 넘길 수 있어요. 다른 인물의 주요 장면도 차례로 넣을 예정이에요."},{"h":"본 영상을 다시 보는 영상관","t":"로비의 '영상관'에서 이야기 속에서 본 영상을 언제든 다시 볼 수 있어요. 아직 못 본 영상은 잠겨 있고, 이야기에서 보면 열려요."},{"h":"인물이 나이를 먹으면 목소리도 바뀌어요","t":"소년 다윗, 어린 시절과 중년·노년의 사무엘, 소년 이삭과 눈이 어두워진 노년의 이삭, 늙은 야곱·아브라함·여호수아·다니엘·바울·예레미야까지, 이야기 속 나이에 맞는 목소리로 다시 녹음했어요."},{"h":"중요한 장면의 연기를 다시 했어요","t":"국어책 읽듯 밋밋하던 외침과 고백, 갑자기 튀던 해설을 다시 녹음했어요. '속으로', '울며' 같은 지문을 목소리가 소리 내어 읽던 것도 모두 고쳤어요."},{"h":"인물 성격에 맞게 목소리를 다시 맞췄어요","t":"인물마다 나이와 성격을 정리하고 목소리 높낮이를 재서 다시 배역했어요. 삼손은 굵고 힘 있게, 노년의 사무엘은 깊고 묵직하게, 어린 사무엘은 아이 목소리로, 한나는 차분한 어른 목소리로, 천사는 맑고 단정한 목소리로 바뀌었어요. 엘리사·솔로몬·여호수아·세례 요한 등 82곳을 고쳤고, 한 이야기 안에서 서로 다른 사람이 같은 목소리로 들리던 것도 정리했어요."},{"h":"성우 목소리가 완전히 새로워졌어요","t":"모든 대사(약 3,100줄)를 감정 연기를 하는 AI 성우 목소리로 다시 녹음했어요. 해설은 깊고 힘 있는 목소리로, 하나님의 음성은 성전에 울리듯 낮고 웅장하게, 예수님은 따뜻하고 무게 있는 목소리로 바꿨어요. 인물마다 한 목소리를 끝까지 써서 누가 말하는지 바로 알 수 있어요."},{"h":"전체 화면과 대화 건너뛰기","t":"로비 위쪽과 설정 창에 '전체 화면' 버튼이 생겼어요(PC는 F11도 돼요). 스페이스바나 '건너뛰기' 버튼을 누르면 대화를 통째로 건너뛰어요. 건너뛰기 버튼은 이제 모든 대화에 나와요. 한 줄씩 넘길 때는 Enter 키나 화면을 누르면 되고, 성우 목소리가 나오는 중에도 바로 넘어가요."},{"h":"홈 화면에 설치해서 앱처럼","t":"로비 위쪽의 '설치' 버튼을 누르면 홈 화면에 아이콘이 생기고, 주소창 없이 전체 화면으로 열려요. 아이폰은 Safari의 공유 버튼에서 '홈 화면에 추가'를 누르면 돼요. 업데이트는 지금처럼 자동으로 받아요."},{"h":"폰·태블릿 화면 맞춤과 부드러움","t":"아이폰 SE부터 Pro Max, 갤럭시 S·A·플립·폴드, 아이패드·갤럭시탭, PC까지 화면 31가지로 확인했어요. 세로 폰에서 지명 글자가 임무 창과 겹치던 것, 가로 아이폰에서 '자동 저장' 표시가 겹치던 것, 긴 폰에서 위아래가 까맣게 비던 것을 고쳤어요. 느린 기기에서는 화질을 스스로 조절해 더 부드럽게 움직여요."},{"h":"목소리를 인물에 맞게 다시 맞췄어요","t":"예수님 목소리를 따뜻하고 차분한 높이로 바꿨어요. 지나치게 낮던 목소리들을 올리고, 같은 인물은 어느 이야기에서나 같은 목소리로 나오게 했어요."},{"h":"새 로비 화면과 모으는 재미","t":"첫 화면이 로비로 바뀌었어요. 달란트를 모아 스킨(124가지), 말씀 카드(성경 66권), 인물 카드를 모으고, 도전과제 50개와 새 미니게임 3개(말씀 순서 맞추기, 성경 퀴즈, 방주 동물 짝 찾기)를 즐겨 보세요. 매일 '오늘의 말씀'도 받을 수 있어요."},{"h":"저장 백업","t":"상점의 '저장 백업'에서 코드를 복사해 두면 다른 기기로 진행을 옮길 수 있어요. 로그인은 필요 없어요."},{"h":"새 인물 6명이 들어왔어요","t":"드보라, 사무엘, 엘리사, 예레미야, 세례 요한, 베드로. 인물마다 3장씩, 모두 18장이 새로 생겼어요. 이제 30명, 90장이에요."},{"h":"역사 모드에도 성경 순서대로","t":"드보라는 기드온 앞, 사무엘은 한나 다음, 엘리사는 엘리야 다음, 예레미야는 다니엘 앞, 세례 요한은 신약의 처음, 베드로는 예수님 다음에 이어져요."},{"h":"인물 목록을 성경 순서로","t":"인물 모드의 목록도 아담부터 성경 순서로 정리했어요. 새 인물에는 NEW 표시가 붙어 있어요."},{"h":"지난번에 고친 것","t":"아담 이야기에서 창조가 날마다 순서대로 보여요. 대사 줄이 흔들리지 않고, 성우 목소리와 효과음이 겹치지 않게 다듬었어요."}],"newHeroes":["deborah","samuel","elisha","jeremiah","baptist","peter"]};
 const FB_CFG=null;
 /* ================= extra: 창조 장면 연출 + 평가 창 ================= */
 /* --- 창조 연출: 에덴 무대 위에 덮개를 그려, 날마다 한 겹씩 드러낸다 --- */
@@ -14150,9 +14165,9 @@ if($('fb')){const on=!!FB_CFG;['tfb','e-fb'].forEach(id=>{const b=$(id);if(!b)re
 /* ================= 주요 장면 영상(컷신) =================
    playCine(id, done): video/<파일>을 화면 가득 보여 주고, 끝나거나 건너뛰면 done(true).
    영상을 못 불러오면 done(false) → 원래 대사로 그대로 이어진다. 영상이 나오는 동안 게임은 멈춘다.
-   새 장면 추가: CINE에 한 줄 넣고, 이야기 코드에서 playCine('이름', ok=>...)을 부른다. cap = [시작초, 끝초, 자막] */
+   새 장면 추가: CINE에 한 줄 넣고(title·ref·how·img는 로비 영상관에 쓰임, 적은 순서대로 보임), 이야기 코드에서 playCine('이름', ok=>...)을 부른다. cap = [시작초, 끝초, 자막] */
 const CINE={
-  david_goliath:{src:'video/david_goliath.mp4',cap:[[10.35,14.85,'돌이 골리앗의 이마에 박히자, 거인이 얼굴을 땅에 대고 쓰러졌다.']]}
+  david_goliath:{title:'다윗과 골리앗',ref:'사무엘상 17:45–49',how:'다윗 1장에서 골리앗을 쓰러뜨리면 열려요',img:'video/david_goliath.jpg',src:'video/david_goliath.mp4',cap:[[10.35,14.85,'돌이 골리앗의 이마에 박히자, 거인이 얼굴을 땅에 대고 쓰러졌다.']]}
 };
 let cineOn=false;const cineBuf={};
 /* 본 영상 기록(로비 영상관에서 다시 보기용): 로비 저장(fh_meta)의 vid */
@@ -14450,6 +14465,7 @@ function lbRender(){const S=mStats();const bg=MT_BGS.find(b=>b.id===MS.bg)||MT_B
   item('미니게임','놀이 '+(3+MG_STORY.length)+'개',()=>mpOpen('mini'));
   item('도전과제',MS.claimed.length+'/'+ACH.length,()=>mpOpen('ach'),ready);
   item('컬렉션','말씀·인물 카드',()=>mpOpen('col'));
+  item('영상관',mVidSeen().length+'/'+Object.keys(CINE).length+'편',()=>mpOpen('vid'));
   item('스킨',mSkinsOwnedCount(S)+'/'+Object.keys(SKINS).length,()=>mpOpen('skin'));
   item('상점',MS.t+' 달란트',()=>mpOpen('shop'));
   item('개발자에게 의견 보내기','',()=>mFeedback());
@@ -14474,7 +14490,15 @@ function mpClose(){MP.hidden=true;MPS.game=null;if(!LB.hidden)lbRender();}
 function mpOpen(k,arg){MPS={k,h:arg||lbHero(),tab:MPS.k===k?MPS.tab:''};if(typeof keys!=='undefined')keys.clear();MP.hidden=false;mpRender();$('mp-x').focus();}
 function mpTabs(list,cur,fn){const T=$('mp-tabs');T.textContent='';list.forEach(([id,label])=>{const b=mBtn('mp-tab'+(id===cur?' on':''),label,()=>fn(id));b.setAttribute('aria-pressed',String(id===cur));T.appendChild(b);});}
 function mpRender(){const k=MPS.k;$('mp-tabs').textContent='';$('mp-sub').textContent='';const B=$('mp-body');B.textContent='';B.className='mp-body mp-'+k;
-  const f=({skin:mpSkin,col:mpCol,ach:mpAch,mini:mpMini,shop:mpShop,backup:mpBackup})[k];if(f)f(B);}
+  const f=({skin:mpSkin,col:mpCol,ach:mpAch,mini:mpMini,shop:mpShop,backup:mpBackup,vid:mpVid})[k];if(f)f(B);}
+
+/* --- 영상관: 이야기에서 본 장면 영상만 다시 볼 수 있다(목록은 cine.js의 CINE, 본 기록은 MS.vid) --- */
+function mVidSeen(){return Object.keys(CINE).filter(cineSeen);}
+function mpVid(B){const ids=Object.keys(CINE);$('mp-h').textContent='영상관';$('mp-sub').textContent='본 영상 '+mVidSeen().length+' / '+ids.length;
+  B.append(mEl('div','mp-note','이야기에서 본 장면을 여기서 다시 볼 수 있어요. 새 장면도 차례로 들어와요.'));const Gd=mEl('div','vd-grid');
+  ids.forEach(id=>{const c=CINE[id],on=cineSeen(id);const b=mBtn('vd'+(on?'':' lock'),'',()=>playCine(id,ok=>{if(!ok)mToast('영상을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');mpRender();}));b.disabled=!on;
+    const im=mEl('div','vd-img');if(on){const i=document.createElement('img');i.src=c.img;i.alt='';i.loading='lazy';im.append(i,mEl('span','vd-play','▶'));}else im.append(mEl('span','vd-lock','잠김'));
+    b.append(im,mEl('div','vd-t',c.title),mEl('div','vd-r',on?c.ref+' · 다시 보기':c.how));Gd.append(b);});B.append(Gd);}
 
 /* --- 스킨 --- */
 function mPortrait(cv,look,scale){const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);const keep=C;C=g;g.save();g.translate(cv.width/2,cv.height-6);g.scale(scale,scale);try{drawPerson(0,0,Object.assign({},look,{face:'down'}));}catch(e){}g.restore();C=keep;}
