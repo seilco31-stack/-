@@ -23989,7 +23989,7 @@ const CINE={
 };
 for(const k in CINE){const c=CINE[k];c.img=c.img||'video/'+k+'.jpg';c.src=c.src||'video/'+k+'.mp4';}
 /* 홍보영상: 이야기를 안 해도 처음부터 볼 수 있고, 본 영상 수(MS.vid)에는 세지 않는다. 글자가 영상 안에 있어 cap은 비운다 */
-const PROMO={title:'그들이 온다',img:'video/promo.jpg',src:'video/promo.mp4?v=2',cap:[]};
+const PROMO={title:'그들이 온다',img:'video/promo.jpg',src:'video/promo.mp4?v=3',cap:[]};
 const cineOf=id=>id==='promo'?PROMO:CINE[id];
 function playPromo(done){playCine('promo',ok=>{if(!ok)mToast('영상을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');if(done)done();},true);}
 let cineOn=false;const cineBuf={};
