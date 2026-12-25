@@ -2172,7 +2172,7 @@ const QUESTS=[
   {ch:51,id:'js1_sheaves',title:'곡식 단',ref:'창세기 37:5–7',desc:()=>'들에서 곡식 단 열한 개를 묶는다.',prog:()=>`${G.sheaves}/11`},
   {ch:51,id:'js1_jacob',title:'채색옷',ref:'창세기 37:3, 13–14',desc:()=>'아버지 야곱의 장막으로 간다.'},
   {ch:51,id:'js1_dothan',title:'도단으로',ref:'창세기 37:14–28',desc:()=>'동쪽 목초지에서 양을 치는 형들을 찾아간다.'},
-  {ch:51,id:'js1_market',title:'애굽에서',ref:'창세기 39:1–5',desc:()=>'애굽의 시위대장 보디발을 만난다.'},
+  {ch:51,id:'js1_market',title:'애굽에서',ref:'창세기 39:1–5',desc:()=>'애굽의 친위대장 보디발을 만난다.'},
   {ch:52,id:'js2_work',title:'보디발의 집',ref:'창세기 39:4–6',desc:()=>'집 안팎의 곡식 자루 여섯 개를 곳간으로 모은다.',prog:()=>`${G.sacks}/6`},
   {ch:52,id:'js2_wife',title:'큰 악을 행하겠느냐',ref:'창세기 39:7–9',desc:()=>'궁전 앞에서 부르는 주인의 아내에게 간다.'},
   {ch:52,id:'js2_flee',title:'도망',ref:'창세기 39:12',desc:()=>'붙잡히기 전에 동쪽 큰길 끝까지 달려 나간다.'},
@@ -3592,7 +3592,7 @@ function setupEgyptJ(id){
   [[700,640],[1560,600]].forEach((q,i)=>G.npcs.push({id:'cz'+i,name:'애굽 사람',x:q[0],y:q[1],r:12,look:LOOK.citizen,face:'side',flip:i===1,decor:true}));
   if(id==='js1_market'){
     [[2230,850],[2270,950],[2190,915]].forEach((q,i)=>G.npcs.push({id:'mc'+i,name:'이스마엘 상인',x:q[0],y:q[1],r:12,look:LOOK.merchant,face:'side',flip:false,decor:true}));
-    G.npcs.push({id:'potiphar',name:'시위대장 보디발',x:1160,y:470,r:14,look:LOOK.potiphar,face:'down',talk:talkPotiphar});return;}
+    G.npcs.push({id:'potiphar',name:'친위대장 보디발',x:1160,y:470,r:14,look:LOOK.potiphar,face:'down',talk:talkPotiphar});return;}
   if(id==='js2_work'){
     G.npcs.push({id:'potiphar',name:'보디발',x:1050,y:480,r:14,look:LOOK.potiphar,face:'down',decor:true});
     jsPickups('sack',[[700,560],[900,520],[1400,540],[1560,680],[1000,740],[1300,820]]);return;}
@@ -9146,7 +9146,7 @@ storyHero('elisha',{name:'엘리사',b:'열왕기상 19 · 열왕기하 2–6',s
    npcs:[P('elijah','엘리야','elijah',1900,760,{idle:'…'})],
    lines:[['엘리야','내가 너를 떠나기 전에 내가 너를 위해 무엇을 해 주랴? 구하라.','열왕기하 2:9 (풀어 쓴 말)'],
      ['엘리사','(무엇을 구할까? 선생님이 떠나시면 이스라엘에 하나님의 말씀을 전할 사람이 필요하다.)','열왕기하 2:9 (풀어 쓴 말)','',[
-       {t:'"선생님의 영감이 갑절이나 있게 해 주십시오"',ok:true},
+       {t:'"선생님께 있던 성령의 역사가 갑절이나 있게 해 주십시오"',ok:true},
        {t:'"편안히 살 집과 재물을 주십시오"',say:[['','엘리사가 구한 것은 재물이 아니었다. 그는 하나님의 일을 이어 갈 힘, 엘리야에게 있던 하나님의 영을 구하였다.','열왕기하 2:9 (풀어 쓴 말)']]}]],
      ['엘리사','당신의 성령이 하시는 역사가 갑절이나 내게 있게 해 주십시오.','열왕기하 2:9 (풀어 쓴 말)'],
      ['엘리야','네가 어려운 일을 구하는구나. 그러나 내가 너를 떠나 하늘로 올라가는 것을 네가 보면 그 일이 네게 이루어질 것이다.','열왕기하 2:10 (풀어 쓴 말)']]},
@@ -17741,7 +17741,7 @@ stageSteps({
   sl1_anoint:{map:'st_saul_ramah',at:[760,800],npos:{samuel:[1370,680]},name:'라마의 산당',sub:'성읍 끝, 이른 아침'},
   sl1_hide:{map:'st_saul_mizpah',at:[900,1200],to:[900,600,90],npos:{c1:[780,900],c2:[1020,900],c3:[770,770],c4:[1030,770]}},
   sl2_news:{map:'st_saul_farm',at:[380,790],npos:{saul:[1150,750],c1:[1010,830],c2:[1110,880]}},
-  sl2_rally:{map:'st_saul_jabesh',at:[200,890],to:[2000,720,100],name:'야베스 길르앗 가는 길'},
+  sl2_rally:{map:'st_saul_jabesh',at:[200,890],to:[2000,720,100],name:'길르앗 야베스 가는 길'},
   sl2_fight:{map:'st_saul_jabesh'},
   sl2_gilgal:{map:'st_saul_gilgal',at:[1000,1260],npos:{samuel:[1000,590],saul:[860,760],c1:[1140,760]},sub:'사울이 왕으로 선 곳'},
   sl2_wait:{map:'st_saul_gilgal',npos:{saul:[1000,590],c1:[880,780],c2:[1120,780]},sub:'사무엘을 기다리는 진영'},
