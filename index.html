@@ -165,7 +165,7 @@ body.talk #pp,body.talk #right,body.talk #skills,body.talk #exp,body.talk #joy,b
 .setsub{font-family:var(--f-display);font-weight:800;font-size:15px;color:var(--gold-hi);margin:6px 0 8px}
 #set-game{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(111,88,56,.5);padding-top:10px}
 #set-game .btn.ghost{font-size:14px;padding:8px 14px}
-#settings .setbox{max-height:92vh;overflow:auto}
+#settings .setbox>*{flex-shrink:0}#settings .setbox{max-height:92vh;overflow:auto}
 #saveind{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9;font-size:12px;letter-spacing:.06em;color:#e9d9a8;background:rgba(8,10,14,.78);border:1px solid #000;box-shadow:inset 0 0 0 1px var(--br1);padding:5px 12px;opacity:0;pointer-events:none}
 #saveind.on{animation:savefade 2.2s ease-out}
 @keyframes savefade{0%{opacity:0}12%{opacity:1}70%{opacity:1}100%{opacity:0}}
@@ -257,7 +257,7 @@ body.touch #joy{display:block}
   .heroes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
   .hero{grid-template-columns:1fr;grid-template-rows:auto;justify-items:center;text-align:center;padding:8px 4px 9px;row-gap:2px}
   .hero canvas{grid-row:auto;width:44px;height:44px;margin-bottom:3px}
-  .hero .hn{font-size:13.5px;white-space:nowrap}.hero .hb{display:none}.hero .hs{display:none}
+  .hero .hn{font-size:clamp(11.5px,3.5vmin,13.5px);white-space:nowrap}.hero .hn.ln{font-size:clamp(10px,3vmin,11.5px);letter-spacing:-.04em}.hero .hb{display:none}.hero .hs{display:none}
   .hero{padding:7px 2px 8px}
   .hero[aria-pressed="true"]::before{left:50%;top:-6px;margin:0 0 0 -5px}
   .stage{width:150px;height:186px;margin:-4px 0 -10px}
@@ -267,6 +267,7 @@ body.touch #joy{display:block}
   .hname{font-size:28px}
   #title .keys{max-width:none}
 }
+@media (orientation:landscape) and (max-width:700px){.hero .hn{font-size:11.5px;letter-spacing:-.03em}.hero .hn.ln{font-size:9.5px}}
 @media (orientation:landscape) and (max-height:540px){
   #title{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"logo snd" "slots info" "keys info";background:linear-gradient(90deg,rgba(5,6,9,.9),rgba(5,6,9,.75))}
   .sndbtn{margin-bottom:0}
@@ -448,7 +449,10 @@ body.touch #joy{left:calc(var(--sl) + 28px)}
 #news .nit{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 #news .nit b{display:block;color:#f0d890;font-size:15px;margin-bottom:3px}
 #news .nit p{margin:0;font-size:13.5px;line-height:1.65;color:#e2dccd;word-break:keep-all}
-#news #news-ok{margin:14px 0 0;width:100%;box-sizing:border-box}
+#news .setbox{overflow:hidden;gap:8px;padding-bottom:14px}
+#news .setbox>*{flex-shrink:0}
+#news .nlist{flex:0 1 auto;min-height:0;overflow:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#news #news-ok{margin:4px 0 0;width:100%;box-sizing:border-box}
 .hero .hnew{position:absolute;top:4px;right:6px;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#1a1408;background:#e8c060;border-radius:3px;padding:1px 4px;line-height:1.3}
 
 /* ---- 기종별 테스트(2026-12-13)에서 고친 것: 세로 폰 지명 배너·새 임무 알림이 임무 창과 겹침, 가로 노치폰 자동저장 표시 겹침, 좁은 폰 조이스틱 ---- */
@@ -479,7 +483,7 @@ body.touch .lobby::before{content:'';position:fixed;inset:0;background:rgba(8,11
 body.touch #dskip{min-height:40px;padding:8px 14px;font-size:13px}
 .fs-chip{cursor:pointer;color:#f0d890;font-weight:700;min-height:40px}
 .fs-chip:focus-visible,.fs-set:focus-visible{outline:2px solid #ffd56a;outline-offset:2px}
-.fs-set{width:100%;box-sizing:border-box;margin-bottom:8px}
+.fs-set{box-sizing:border-box;margin-bottom:8px}
 
 /* ---- 주요 장면 영상(컷신) ---- */
 #cine{position:fixed;inset:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .45s}
@@ -637,7 +641,7 @@ body.lobby-on #title{visibility:hidden}
 .mhc canvas{width:100px;height:120px;background:rgba(0,0,0,.25);border-radius:6px}
 .mhc-top{font-size:11px;color:#cdb98a;align-self:stretch;text-align:left}.mhc-n{font:800 18px var(--f-display);color:#fff4d6}.mhc-s{color:#e8c27a;letter-spacing:2px}.mhc-v{font-size:11.5px;line-height:1.45;color:#cfc6b0}
 /* 도전과제 */
-.ach-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.ach-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:10px}
 .ach{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:8px;background:rgba(14,18,28,.9);border:1px solid #2c3242}
 .ach.ready{border-color:#e8c27a}.ach.got{opacity:.7}
 .ach-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
@@ -679,8 +683,8 @@ body.lobby-on #title{visibility:hidden}
 .shop-bg{width:100%;height:80px;border-radius:8px}
 .bk-code{width:100%;max-width:760px;min-height:84px;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid var(--br1);background:#0a0d14;color:#e8e0cc;font:12px/1.4 ui-monospace,monospace;word-break:break-all;margin-bottom:8px}
 .bk-msg{font-size:14px;color:#ffe2a0;margin-top:10px;min-height:20px}
-@media (max-width:900px){.mp-skin{grid-template-columns:1fr}.sk-heroes{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}.sk-h{flex:0 0 auto;gap:8px}.sk-prev canvas{width:130px}}
-@media (max-height:560px){.mp-box{max-height:calc(100dvh - 12px)}.mpanel{padding:6px}.mp-head{padding:8px 12px}.mp-head h2{font-size:19px}.mp-body{padding:10px 12px}.mp-x{width:38px;height:38px}.mp-skin{grid-template-columns:150px 200px minmax(0,1fr)}.sk-prev canvas{width:110px}}
+@media (max-width:900px){.mp-skin{grid-template-columns:1fr}.sk-heroes{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;min-height:48px;padding-bottom:4px}.sk-h{flex:0 0 auto;gap:8px}.sk-prev canvas{width:130px}}
+@media (max-height:560px){.mp-box{max-height:calc(100dvh - 12px)}.mpanel{padding:6px}.mp-head{padding:8px 12px}.mp-head h2{font-size:19px}.mp-body{padding:10px 12px}.mp-x{width:38px;height:38px}.mp-skin{grid-template-columns:130px 190px minmax(0,1fr)}.sk-heroes{flex-direction:column;overflow-x:hidden;overflow-y:auto;max-height:calc(100dvh - 100px);min-height:0}.sk-h{flex:0 0 auto}.sk-prev canvas{width:110px}}
 
 /* --- 영상관 --- */
 .vd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
@@ -2336,7 +2340,8 @@ let qnTimer=0;function questNotice(t){$('qnt').textContent=t;const el=$('qnote')
 function showBanner(a,b){$('ba').textContent=a;$('zone').textContent=a;$('bb').textContent=b||'';$('banner').classList.add('show');clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>$('banner').classList.remove('show'),3200);}
 function toast(msg,key){const now=performance.now();if(key){if(G.lastToast[key]&&now-G.lastToast[key]<2500)return;G.lastToast[key]=now;}const d=document.createElement('div');d.className='tst';d.textContent=msg;const box=$('toast');box.appendChild(d);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>d.remove(),3000);}
 function updateQuestUI(flash){const q=QUESTS[G.q];const list=QUESTS.filter(x=>x.ch===q.ch);$('qt').textContent=q.title;$('qd').textContent=q.desc();$('qp').textContent=q.prog?q.prog():'';$('qr').textContent=q.ref;$('qch').textContent=`${HEROES[CHAPTERS[q.ch].hero].name} ${CHAPTERS[q.ch].num}장 · ${CHAPTERS[q.ch].title}  ${list.indexOf(q)+1}/${list.length}`;if(flash){const el=$('quest');el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}}
-function setQuest(id){G.q=QI(id);updateQuestUI(true);SFX.quest();questNotice(QUESTS[G.q].title);G._qsave=true;}
+function setQuest(id){const q=QI(id);if(!isSt()&&q<G.q&&QUESTS[G.q].ch===G.chapter&&QUESTS[q].ch===G.chapter)return; /* 늦게 끝난 앞머리 대사가 이야기를 되돌리지 않게 */
+  G.q=q;updateQuestUI(true);SFX.quest();questNotice(QUESTS[G.q].title);G._qsave=true;}
 function floater(x,y,text,color,size){G.floats.push({x,y,text,color:color||'#fff',life:1.1,max:1.1,size:size||14});}
 function after(t,fn){G.timers.push({t,fn});}
 function goMap(key,x,y,opts,then){G.trans={t:0,dur:1.3,done:false,fn:()=>{enterMap(key,x,y,false,opts);if(then)after(.7,then);}};}
@@ -2750,7 +2755,8 @@ function duelPass(){
   say([['','아론의 지팡이가 그들의 지팡이를 삼켰다.','출애굽기 7:12 (풀어 쓴 말)'],['','그러나 바로의 마음이 완악하여 그들의 말을 듣지 않았다.','출애굽기 7:13 (풀어 쓴 말)'],[GOD,'아침에 바로가 물가로 나오거든 나일 강가에서 그를 맞으라. 손에 든 지팡이로 강물을 치라.','출애굽기 7:15–17 (풀어 쓴 말)']],
     ()=>{G.q=QI('m2_nile');goMap('egypt',1160,470,{},()=>{setQuest('m2_nile');G.hold={x:395,y:720,r:70,need:1.4,prog:0,label:'지팡이로 강물을 친다',onDone:nileStruck};});});
 }
-function duelFail(){say([['바로','하하! 너희 신의 능력이 고작 그것이냐?'],['','마음을 가다듬고 다시 해 보자.']],()=>startDuel(duelPass,duelFail));}
+function duelFail(){G.flags.dfail=(G.flags.dfail||0)+1;if(G.flags.dfail>2){toast('괜찮아요. 이야기를 이어 갑니다.');duelPass();return;}
+  say([['바로','하하! 너희 신의 능력이 고작 그것이냐?'],['','마음을 가다듬고 다시 해 보자.']],()=>startDuel(duelPass,duelFail));}
 function nileStruck(){
   G.flags.nileRed=true;SFX.boom();G.shake=12;
   say([
@@ -3803,7 +3809,7 @@ function updateQuestJS(dt,id,p,mk){
   if(id==='js2_work'&&G.sacks>=6&&!G.flags.workDone){G.flags.workDone=true;after(.4,workDone);}
   if(id==='js3_sacks'&&G.fills>=9&&!G.flags.fillDone){G.flags.fillDone=true;after(.5,sacksDone);}
   if(id==='js3_store'&&G.sacks>=12&&!G.flags.storeDone){G.flags.storeDone=true;after(.4,storeDone);}
-  if(mk==='egypt'&&id==='js3_court'&&!G.trans&&!G.dialog&&p.y<402&&Math.abs(p.x-1160)<60)goMap('pharaoh',500,330,{noAttack:true,name:'곡식을 파는 궁전',sub:'기근 때 총리가 곡식을 나누어 주는 곳'},courtArrive);}
+  if(mk==='egypt'&&id==='js3_court'&&!G.trans&&!G.dialog&&p.y<432&&Math.abs(p.x-1160)<60)goMap('pharaoh',500,330,{noAttack:true,name:'곡식을 파는 궁전',sub:'기근 때 총리가 곡식을 나누어 주는 곳'},courtArrive);}
 function questTargetJS(id,p,mk,nearestOf){
   const n=k=>npc(k)||null,pk=k=>nearestOf(G.pickups.filter(q=>q.kind===k))||null;
   switch(id){
@@ -3903,7 +3909,7 @@ function takeSnap(){if(G.scene!=='play'||!G._entry||!questTarget())return;const 
 function questSnap(){if(G.scene!=='play'||!G._entry||G.player.hp<=0)return;const s=loadSave();s.saves=s.saves||{};const e=s.saves[G.hero]=s.saves[G.hero]||{m:[null,null,null]};e.quest=makeSnap(true);writeSave(s);saveInd('● 자동 저장');}
 function canSaveNow(){return G.scene==='play'&&!!G._entry&&!G.dialog&&!G.trans&&!G.lock&&G.player.hp>0;}
 function saveManual(i){if(!canSaveNow())return false;const s=loadSave();s.saves=s.saves||{};const e=s.saves[G.hero]=s.saves[G.hero]||{m:[null,null,null]};e.m=e.m||[null,null,null];e.m[i]=makeSnap(true);writeSave(s);return true;}
-function snapOk(r,h){return !!(r&&CHAPTERS[r.ch]&&CHAPTERS[r.ch].hero===h&&QI(r.q)>=0);}
+function snapOk(r,h){return !!(r&&CHAPTERS[r.ch]&&CHAPTERS[r.ch].hero===h&&QI(r.q)>=0&&QUESTS[QI(r.q)].ch===r.ch);}
 function heroSaves(h){const s=loadSave(),e=(s.resume||{})[h]||{},m=(s.saves||{})[h]||{};const ok=r=>snapOk(r,h)?r:null;return{last:ok(e.last),prev:ok(e.prev),quest:ok(m.quest),m:[0,1,2].map(i=>ok((m.m||[])[i]))};}
 function autoSnap(h){const v=heroSaves(h);const c=[v.quest,v.last].filter(Boolean).sort((a,b)=>(b.at||0)-(a.at||0));return c[0]||v.prev||null;}
 function resumeInfo(h){return autoSnap(h);}
@@ -4101,8 +4107,7 @@ function killEnemy(e){
   for(let i=0;i<14;i++)G.parts.push({x:e.x,y:e.y-e.ho,vx:rand(-90,90),vy:rand(-110,10),life:rand(.4,.8),max:.8,size:rand(2,4),col:'rgba(220,200,160,.9)',kind:'dot'});
   gainExp(e.exp);SFX.poof();
   if(G.battle){G.battle.killed++;updateQuestUI(false);}
-  if(e.kind==='lion')onLionDown(e);
-  if(e.kind==='bear')onBearDown(e);
+  if(G.chapter===1){if(e.kind==='lion')onLionDown(e);if(e.kind==='bear')onBearDown(e);} /* 다윗 1장 이야기에서만 */
 }
 function hurtPlayer(dmg,src){const p=G.player;if(p.inv>0||G.dialog||G.trans)return;p.hp-=dmg;p.inv=.7;G.shake=Math.max(G.shake,7);SFX.hurt();buzz(40);floater(p.x,p.y-55,'-'+dmg,'#ff7a6a',16);
   if(src){const n=norm(p.x-src.x,p.y-src.y);p.x+=n.x*18;p.y+=n.y*18;}
@@ -4396,9 +4401,11 @@ function startRhythm(onPass,onFail,opt){
 function rhythmPress(l){const R=G.rhythm;if(!R)return;R.flash[l]=.15;let best=null,bd=.17;for(const n of R.notes){if(n.hit||n.miss||n.lane!==l)continue;const d=Math.abs(n.time-R.t);if(d<bd){bd=d;best=n;}}
   if(best){best.hit=true;R.hits++;const perf=bd<.07;if(perf)R.perfect++;R.judge=perf?'아름답다!':'좋다';R.judgeT=.6;R.torment=Math.max(0,R.torment-100/R.total*1.35);if(R.inst==='tamb')SFX.tamb(best.f);else SFX.pluck(best.f);}
   else tone(220,.06,'triangle',.02);}
+/* 두 번 놓치면 목표를 낮추고, 세 번째부터는 끝까지만 하면 이야기가 이어진다 (박자가 어려운 분이 갇히지 않게) */
+function rhythmGoal(R){const f=G.flags.rfail||0;return f>1?0:Math.ceil(R.total*(f?.45:.65));}
 function updateRhythm(dt){const R=G.rhythm;R.t+=dt;for(let i=0;i<3;i++)R.flash[i]=Math.max(0,R.flash[i]-dt);R.judgeT=Math.max(0,R.judgeT-dt);
   for(const n of R.notes){if(!n.hit&&!n.miss&&R.t-n.time>.17){n.miss=true;R.miss++;R.judge='놓침';R.judgeT=.5;R.torment=Math.min(100,R.torment+3);SFX.miss();}}
-  if(R.t>=R.end){const ok=R.hits/R.total>=.65;G.rhythm=null;document.body.classList.remove('minigame');fireLock=true;toast(`맞힌 음표 ${R.hits}/${R.total}`);(ok?R.onPass:R.onFail)();}}
+  if(R.t>=R.end){const ok=R.hits>=rhythmGoal(R);G.flags.rfail=ok?0:(G.flags.rfail||0)+1;G.rhythm=null;document.body.classList.remove('minigame');fireLock=true;toast(`맞힌 음표 ${R.hits}/${R.total}`);(ok?R.onPass:R.onFail)();}}
 function drawRhythm(){
   const R=G.rhythm;C=ctx;ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle='rgba(3,4,6,.62)';ctx.fillRect(0,0,VW,VH);
@@ -4416,7 +4423,7 @@ function drawRhythm(){
   for(const n of R.notes){if(n.hit||n.miss)continue;const d=n.time-R.t;if(d>R.travel||d<-.2)continue;const y=hit-(d/R.travel)*(hit-top);const x=x0+lw*(n.lane+.5);circ(x,y,15,'#f0cf86');circ(x,y,9,'#fff3d0');ctx.fillStyle='#5a3a10';ctx.font='700 13px serif';ctx.fillText('♪',x,y+5);}
   if(R.judgeT>0){ctx.globalAlpha=Math.min(1,R.judgeT*2);ctx.fillStyle=R.judge==='놓침'?'#ff8a6a':'#ffe08a';ctx.font='800 24px "Nanum Myeongjo",serif';ctx.fillText(R.judge,x0+w/2,top+(hit-top)*.45);ctx.globalAlpha=1;}
   if(R.t<0){ctx.fillStyle='#f2e7cf';ctx.font='800 30px "Nanum Myeongjo",serif';ctx.fillText(R.t<-1.1?'준비…':'시작!',x0+w/2,top+(hit-top)*.35);}
-  ctx.fillStyle='#b9a888';ctx.font='500 12px "Noto Sans KR",sans-serif';ctx.fillText(`맞힌 음표 ${R.hits} / ${R.total} · 목표 ${Math.ceil(R.total*.65)}`,x0+w/2,y0+h-10);
+  ctx.fillStyle='#b9a888';ctx.font='500 12px "Noto Sans KR",sans-serif';ctx.fillText(`맞힌 음표 ${R.hits} / ${R.total} · 목표 ${rhythmGoal(R)}`,x0+w/2,y0+h-10);
 }
 
 /* ================= interact ================= */
@@ -4756,7 +4763,7 @@ function storyHero(id,o){
   Object.assign(LOOK,o.looks||{});
   const heroCard=document.createElement('button');heroCard.className='hero';heroCard.type='button';heroCard.dataset.hero=id;heroCard.setAttribute('aria-pressed','false');
   heroCard.innerHTML='<canvas width="128" height="128" aria-hidden="true"></canvas><span class="hn"></span><span class="hb"></span><span class="hs"></span>';
-  heroCard.querySelector('.hn').textContent=o.name;heroCard.querySelector('.hb').textContent=o.b;heroCard.querySelector('.hs').textContent=o.s;
+  heroCard.querySelector('.hn').textContent=o.name;if(o.name.length>4)heroCard.querySelector('.hn').classList.add('ln');heroCard.querySelector('.hb').textContent=o.b;heroCard.querySelector('.hs').textContent=o.s;
   $('heroes').appendChild(heroCard);
   o.chapters.forEach((c,ci)=>{
     CHAPTERS[c.n]={hero:id,num:ci+1,title:c.title,sub:c.sub};
@@ -24516,7 +24523,7 @@ stageSteps({
 });
 
 stageApply();
-const NEWS={"ver":"2026-12-26d","title":"업데이트 소식","date":"2026년 12월 26일","items":[{"h":"무덤의 돌이 옆으로 굴러가요","t":"예수님의 '부활의 아침' 영상에서 무덤을 막은 돌이 앞으로 넘어지지 않고 왼쪽으로 굴러가도록 고쳤어요. 홍보영상의 같은 장면도 바꾸었어요."},{"h":"대화가 저절로 넘어가던 문제를 고쳤어요","t":"휴대폰에서 대화 단추를 누르면 이야기가 통째로 건너뛰어지던 곳이 있었어요. 이제 어느 장에서나 첫 대사부터 차례로 나와요."},{"h":"이야기를 성경에 더 가깝게 고쳤어요","t":"개역개정 성경에 없던 장면을 성경대로 바꾸었어요. 노아, 이삭의 혼인, 에스더와 하닥, 베들레헴의 밤, 느헤미야의 성벽 장면이 달라졌어요. 이야기를 이으려고 넣은 말에는 '성경 구절 아님' 표시가 붙어요. 말씀 카드는 성경 글자 그대로예요. 고친 대사는 다시 녹음할 때까지 자막으로 나와요."},{"h":"이제 성경 66권을 모두 이야기로 만나요","t":"새 인물 칸 '편지들'이 생겼어요. 바울과 디도, 디모데, 야고보, 유다, 요한이 되어 편지를 쓰고 나르는 다섯 장이에요. 하나님의 전신 갑주도 직접 모아 보세요. 솔로몬 이야기에는 봄 포도원의 노래 '아가'가 더해졌어요. 새 대사는 아직 자막으로 나와요."},{"h":"새 이야기에 음악과 효과음이 들어왔어요","t":"새로 생긴 장마다 장면에 어울리는 배경음악이 흐르고, 마른 뼈가 맞춰지는 소리, 반석에서 물이 솟는 소리, 나팔 소리 같은 효과음이 대사에 맞춰 나와요."},{"h":"옛 사사들과 소선지자들을 만나요","t":"옷니엘과 에훗, 입다, 둘로 나뉜 나라, 예레미야의 눈물의 노래가 들어왔어요. 새로 생긴 '소선지자들'에서는 아모스부터 말라기까지 차례로 만날 수 있어요. 새 대사는 아직 자막으로 나와요."},{"h":"빠져 있던 이야기들을 채웠어요","t":"갈대 상자의 모세, 광야의 하갈과 이스마엘, 다윗과 아비가일, 길보아의 사울, 아덴과 에베소의 바울, 다비다를 살린 베드로가 새로 들어왔어요. 예수님 이야기에는 베데스다 못, 옷자락을 만진 여인, 바디매오, 빌라도의 재판이 더해졌어요. 새 대사는 아직 자막으로 나와요."},{"h":"새 인물 6명이 들어왔어요","t":"욥, 요시야, 에스겔, 에스라, 스데반, 사도 요한을 만날 수 있어요. 마른 뼈의 골짜기와 새 예루살렘까지 새 장 18개예요. 이제 창세기부터 요한계시록까지 이야기가 이어져요. 새 대사는 아직 자막으로 나와요."},{"h":"다니엘 · 여호수아 · 요셉 · 엘리야 이야기가 길어졌어요","t":"새 장 9개가 들어왔어요. 풀무불 속의 네 사람과 큰 나무의 꿈, 아이 성과 갈렙의 산지, 고센으로 온 가족과 야곱의 축복, 나봇의 포도원을 만나 보세요. 전에 하던 진행은 그대로 남아 있어요. 새 대사는 아직 자막으로 나와요."},{"h":"홍보영상 \"그들이 온다\"를 게임에서 볼 수 있어요","t":"로비의 '영상관' 맨 앞에서 볼 수 있어요. 처음 시작한 분은 로비에 '홍보영상' 버튼이 바로 보여요. 소리를 켜고 봐 주세요."},{"h":"다윗 · 모세 · 예수님 이야기가 길어졌어요","t":"새 장 11개가 들어왔어요. 다윗은 왕이 된 뒤 솔로몬에게 왕위를 물려줄 때까지, 모세는 홍해를 건넌 뒤 느보 산까지, 예수님은 니고데모와 우물가의 여인, 비유 이야기, 나사로까지 이어져요. 전에 하던 진행은 그대로 남아 있어요. 새 대사는 아직 자막으로 나오고, 목소리는 1월에 녹음할 예정이에요."},{"h":"이야기 속에서 직접 하는 놀이","t":"만나 거두기, 들린 손, 언약궤 메기, 잃은 양 찾기, 씨 뿌리기처럼 이야기에 맞는 놀이가 나와요. 못 해도 벌은 없고, 다시 할수록 쉬워져요. 한 번 만난 놀이는 로비의 미니게임에서 바로 다시 할 수 있어요."},{"h":"말하는 사람의 얼굴이 보여요","t":"대화 창에 말하는 사람의 얼굴이 크게 나오고, 기쁨과 슬픔 같은 표정이 바뀌어요. 대화가 얼마나 남았는지도 숫자로 보여요."},{"h":"장면 영상을 인물별로, 자막과 함께","t":"주요 장면 영상 9편에 처음부터 끝까지 자막을 넣었어요. '인물 고르기'에서 인물을 누르면 그 인물의 장면 영상을 바로 다시 볼 수 있고, 영상관에도 인물 이름이 보여요. 이야기에서 한 번 본 영상부터 열려요."},{"h":"주요 장면 영상 8편이 새로 나왔어요","t":"천지창조, 노아의 홍수, 갈라진 바다, 무너진 여리고 성, 갈멜산에 내린 불, 요나와 큰 물고기, 사자 굴의 다니엘, 부활의 아침. 이야기에서 그 장면에 이르면 영상이 나와요. '건너뛰기' 버튼이나 스페이스바로 넘길 수 있고, 한 번 본 영상은 로비의 영상관에서 다시 볼 수 있어요."},{"h":"장면마다 진짜 같은 효과음이 나요","t":"천둥, 파도, 양 울음, 나팔, 무너지는 성벽, 닭 울음처럼 이야기에 나오는 소리 107가지를 새로 넣었어요. 해설이 그 말을 읽는 순간에 맞춰 소리가 나요. 목소리가 잘 들리도록 효과음은 조금 작게 깔리고, 설정에서 효과음 크기를 바꿀 수 있어요."},{"h":"본 영상을 다시 보는 영상관","t":"로비의 '영상관'에서 이야기 속에서 본 영상을 언제든 다시 볼 수 있어요. 아직 못 본 영상은 잠겨 있고, 이야기에서 보면 열려요."},{"h":"인물이 나이를 먹으면 목소리도 바뀌어요","t":"소년 다윗, 어린 시절과 중년·노년의 사무엘, 소년 이삭과 눈이 어두워진 노년의 이삭, 늙은 야곱·아브라함·여호수아·다니엘·바울·예레미야까지, 이야기 속 나이에 맞는 목소리로 다시 녹음했어요."},{"h":"중요한 장면의 연기를 다시 했어요","t":"국어책 읽듯 밋밋하던 외침과 고백, 갑자기 튀던 해설을 다시 녹음했어요. '속으로', '울며' 같은 지문을 목소리가 소리 내어 읽던 것도 모두 고쳤어요."},{"h":"인물 성격에 맞게 목소리를 다시 맞췄어요","t":"인물마다 나이와 성격을 정리하고 목소리 높낮이를 재서 다시 배역했어요. 삼손은 굵고 힘 있게, 노년의 사무엘은 깊고 묵직하게, 어린 사무엘은 아이 목소리로, 한나는 차분한 어른 목소리로, 천사는 맑고 단정한 목소리로 바뀌었어요. 엘리사·솔로몬·여호수아·세례 요한 등 82곳을 고쳤고, 한 이야기 안에서 서로 다른 사람이 같은 목소리로 들리던 것도 정리했어요."},{"h":"성우 목소리가 완전히 새로워졌어요","t":"모든 대사(약 3,100줄)를 감정 연기를 하는 AI 성우 목소리로 다시 녹음했어요. 해설은 깊고 힘 있는 목소리로, 하나님의 음성은 성전에 울리듯 낮고 웅장하게, 예수님은 따뜻하고 무게 있는 목소리로 바꿨어요. 인물마다 한 목소리를 끝까지 써서 누가 말하는지 바로 알 수 있어요."},{"h":"전체 화면과 대화 건너뛰기","t":"로비 위쪽과 설정 창에 '전체 화면' 버튼이 생겼어요(PC는 F11도 돼요). 스페이스바나 '건너뛰기' 버튼을 누르면 대화를 통째로 건너뛰어요. 건너뛰기 버튼은 이제 모든 대화에 나와요. 한 줄씩 넘길 때는 Enter 키나 화면을 누르면 되고, 성우 목소리가 나오는 중에도 바로 넘어가요."},{"h":"홈 화면에 설치해서 앱처럼","t":"로비 위쪽의 '설치' 버튼을 누르면 홈 화면에 아이콘이 생기고, 주소창 없이 전체 화면으로 열려요. 아이폰은 Safari의 공유 버튼에서 '홈 화면에 추가'를 누르면 돼요. 업데이트는 지금처럼 자동으로 받아요."},{"h":"폰·태블릿 화면 맞춤과 부드러움","t":"아이폰 SE부터 Pro Max, 갤럭시 S·A·플립·폴드, 아이패드·갤럭시탭, PC까지 화면 31가지로 확인했어요. 세로 폰에서 지명 글자가 임무 창과 겹치던 것, 가로 아이폰에서 '자동 저장' 표시가 겹치던 것, 긴 폰에서 위아래가 까맣게 비던 것을 고쳤어요. 느린 기기에서는 화질을 스스로 조절해 더 부드럽게 움직여요."},{"h":"목소리를 인물에 맞게 다시 맞췄어요","t":"예수님 목소리를 따뜻하고 차분한 높이로 바꿨어요. 지나치게 낮던 목소리들을 올리고, 같은 인물은 어느 이야기에서나 같은 목소리로 나오게 했어요."},{"h":"새 로비 화면과 모으는 재미","t":"첫 화면이 로비로 바뀌었어요. 달란트를 모아 스킨(124가지), 말씀 카드(성경 66권), 인물 카드를 모으고, 도전과제 50개와 새 미니게임 3개(말씀 순서 맞추기, 성경 퀴즈, 방주 동물 짝 찾기)를 즐겨 보세요. 매일 '오늘의 말씀'도 받을 수 있어요."},{"h":"저장 백업","t":"상점의 '저장 백업'에서 코드를 복사해 두면 다른 기기로 진행을 옮길 수 있어요. 로그인은 필요 없어요."},{"h":"새 인물 6명이 들어왔어요","t":"드보라, 사무엘, 엘리사, 예레미야, 세례 요한, 베드로. 인물마다 3장씩, 모두 18장이 새로 생겼어요. 이제 30명, 90장이에요."},{"h":"역사 모드에도 성경 순서대로","t":"드보라는 기드온 앞, 사무엘은 한나 다음, 엘리사는 엘리야 다음, 예레미야는 다니엘 앞, 세례 요한은 신약의 처음, 베드로는 예수님 다음에 이어져요."},{"h":"인물 목록을 성경 순서로","t":"인물 모드의 목록도 아담부터 성경 순서로 정리했어요. 새 인물에는 NEW 표시가 붙어 있어요."}],"newHeroes":["deborah","samuel","elisha","jeremiah","baptist","peter"]};
+const NEWS={"ver":"2026-12-27a","title":"업데이트 소식","date":"2026년 12월 27일","items":[{"h":"이야기가 멈추던 곳을 고쳤어요","t":"삼손 1장에서 사자를 이긴 뒤 이야기가 엉뚱하게 바뀌어 더 나아가지 못하던 문제를 고쳤어요. 음악 놀이와 뱀 놀이도 몇 번 놓치면 쉬워지고, 이야기가 이어져요."},{"h":"처음 이야기들에도 새 음악이 나와요","t":"다윗, 모세, 예수님 같은 처음 이야기들에도 장면에 맞는 새 배경음악이 나와요."},{"h":"휴대폰 화면을 더 편하게 다듬었어요","t":"소식, 설정, 도전과제, 스킨 창에서 글자나 단추가 잘리던 곳을 고쳤어요."},{"h":"무덤의 돌이 옆으로 굴러가요","t":"예수님의 '부활의 아침' 영상에서 무덤을 막은 돌이 앞으로 넘어지지 않고 왼쪽으로 굴러가도록 고쳤어요. 홍보영상의 같은 장면도 바꾸었어요."},{"h":"대화가 저절로 넘어가던 문제를 고쳤어요","t":"휴대폰에서 대화 단추를 누르면 이야기가 통째로 건너뛰어지던 곳이 있었어요. 이제 어느 장에서나 첫 대사부터 차례로 나와요."},{"h":"이야기를 성경에 더 가깝게 고쳤어요","t":"개역개정 성경에 없던 장면을 성경대로 바꾸었어요. 노아, 이삭의 혼인, 에스더와 하닥, 베들레헴의 밤, 느헤미야의 성벽 장면이 달라졌어요. 이야기를 이으려고 넣은 말에는 '성경 구절 아님' 표시가 붙어요. 말씀 카드는 성경 글자 그대로예요. 고친 대사는 다시 녹음할 때까지 자막으로 나와요."},{"h":"이제 성경 66권을 모두 이야기로 만나요","t":"새 인물 칸 '편지들'이 생겼어요. 바울과 디도, 디모데, 야고보, 유다, 요한이 되어 편지를 쓰고 나르는 다섯 장이에요. 하나님의 전신 갑주도 직접 모아 보세요. 솔로몬 이야기에는 봄 포도원의 노래 '아가'가 더해졌어요. 새 대사는 아직 자막으로 나와요."},{"h":"새 이야기에 음악과 효과음이 들어왔어요","t":"새로 생긴 장마다 장면에 어울리는 배경음악이 흐르고, 마른 뼈가 맞춰지는 소리, 반석에서 물이 솟는 소리, 나팔 소리 같은 효과음이 대사에 맞춰 나와요."},{"h":"옛 사사들과 소선지자들을 만나요","t":"옷니엘과 에훗, 입다, 둘로 나뉜 나라, 예레미야의 눈물의 노래가 들어왔어요. 새로 생긴 '소선지자들'에서는 아모스부터 말라기까지 차례로 만날 수 있어요. 새 대사는 아직 자막으로 나와요."},{"h":"빠져 있던 이야기들을 채웠어요","t":"갈대 상자의 모세, 광야의 하갈과 이스마엘, 다윗과 아비가일, 길보아의 사울, 아덴과 에베소의 바울, 다비다를 살린 베드로가 새로 들어왔어요. 예수님 이야기에는 베데스다 못, 옷자락을 만진 여인, 바디매오, 빌라도의 재판이 더해졌어요. 새 대사는 아직 자막으로 나와요."},{"h":"새 인물 6명이 들어왔어요","t":"욥, 요시야, 에스겔, 에스라, 스데반, 사도 요한을 만날 수 있어요. 마른 뼈의 골짜기와 새 예루살렘까지 새 장 18개예요. 이제 창세기부터 요한계시록까지 이야기가 이어져요. 새 대사는 아직 자막으로 나와요."},{"h":"다니엘 · 여호수아 · 요셉 · 엘리야 이야기가 길어졌어요","t":"새 장 9개가 들어왔어요. 풀무불 속의 네 사람과 큰 나무의 꿈, 아이 성과 갈렙의 산지, 고센으로 온 가족과 야곱의 축복, 나봇의 포도원을 만나 보세요. 전에 하던 진행은 그대로 남아 있어요. 새 대사는 아직 자막으로 나와요."},{"h":"홍보영상 \"그들이 온다\"를 게임에서 볼 수 있어요","t":"로비의 '영상관' 맨 앞에서 볼 수 있어요. 처음 시작한 분은 로비에 '홍보영상' 버튼이 바로 보여요. 소리를 켜고 봐 주세요."},{"h":"다윗 · 모세 · 예수님 이야기가 길어졌어요","t":"새 장 11개가 들어왔어요. 다윗은 왕이 된 뒤 솔로몬에게 왕위를 물려줄 때까지, 모세는 홍해를 건넌 뒤 느보 산까지, 예수님은 니고데모와 우물가의 여인, 비유 이야기, 나사로까지 이어져요. 전에 하던 진행은 그대로 남아 있어요. 새 대사는 아직 자막으로 나오고, 목소리는 1월에 녹음할 예정이에요."},{"h":"이야기 속에서 직접 하는 놀이","t":"만나 거두기, 들린 손, 언약궤 메기, 잃은 양 찾기, 씨 뿌리기처럼 이야기에 맞는 놀이가 나와요. 못 해도 벌은 없고, 다시 할수록 쉬워져요. 한 번 만난 놀이는 로비의 미니게임에서 바로 다시 할 수 있어요."},{"h":"말하는 사람의 얼굴이 보여요","t":"대화 창에 말하는 사람의 얼굴이 크게 나오고, 기쁨과 슬픔 같은 표정이 바뀌어요. 대화가 얼마나 남았는지도 숫자로 보여요."},{"h":"장면 영상을 인물별로, 자막과 함께","t":"주요 장면 영상 9편에 처음부터 끝까지 자막을 넣었어요. '인물 고르기'에서 인물을 누르면 그 인물의 장면 영상을 바로 다시 볼 수 있고, 영상관에도 인물 이름이 보여요. 이야기에서 한 번 본 영상부터 열려요."},{"h":"주요 장면 영상 8편이 새로 나왔어요","t":"천지창조, 노아의 홍수, 갈라진 바다, 무너진 여리고 성, 갈멜산에 내린 불, 요나와 큰 물고기, 사자 굴의 다니엘, 부활의 아침. 이야기에서 그 장면에 이르면 영상이 나와요. '건너뛰기' 버튼이나 스페이스바로 넘길 수 있고, 한 번 본 영상은 로비의 영상관에서 다시 볼 수 있어요."},{"h":"장면마다 진짜 같은 효과음이 나요","t":"천둥, 파도, 양 울음, 나팔, 무너지는 성벽, 닭 울음처럼 이야기에 나오는 소리 107가지를 새로 넣었어요. 해설이 그 말을 읽는 순간에 맞춰 소리가 나요. 목소리가 잘 들리도록 효과음은 조금 작게 깔리고, 설정에서 효과음 크기를 바꿀 수 있어요."},{"h":"본 영상을 다시 보는 영상관","t":"로비의 '영상관'에서 이야기 속에서 본 영상을 언제든 다시 볼 수 있어요. 아직 못 본 영상은 잠겨 있고, 이야기에서 보면 열려요."},{"h":"인물이 나이를 먹으면 목소리도 바뀌어요","t":"소년 다윗, 어린 시절과 중년·노년의 사무엘, 소년 이삭과 눈이 어두워진 노년의 이삭, 늙은 야곱·아브라함·여호수아·다니엘·바울·예레미야까지, 이야기 속 나이에 맞는 목소리로 다시 녹음했어요."},{"h":"중요한 장면의 연기를 다시 했어요","t":"국어책 읽듯 밋밋하던 외침과 고백, 갑자기 튀던 해설을 다시 녹음했어요. '속으로', '울며' 같은 지문을 목소리가 소리 내어 읽던 것도 모두 고쳤어요."},{"h":"인물 성격에 맞게 목소리를 다시 맞췄어요","t":"인물마다 나이와 성격을 정리하고 목소리 높낮이를 재서 다시 배역했어요. 삼손은 굵고 힘 있게, 노년의 사무엘은 깊고 묵직하게, 어린 사무엘은 아이 목소리로, 한나는 차분한 어른 목소리로, 천사는 맑고 단정한 목소리로 바뀌었어요. 엘리사·솔로몬·여호수아·세례 요한 등 82곳을 고쳤고, 한 이야기 안에서 서로 다른 사람이 같은 목소리로 들리던 것도 정리했어요."},{"h":"성우 목소리가 완전히 새로워졌어요","t":"모든 대사(약 3,100줄)를 감정 연기를 하는 AI 성우 목소리로 다시 녹음했어요. 해설은 깊고 힘 있는 목소리로, 하나님의 음성은 성전에 울리듯 낮고 웅장하게, 예수님은 따뜻하고 무게 있는 목소리로 바꿨어요. 인물마다 한 목소리를 끝까지 써서 누가 말하는지 바로 알 수 있어요."},{"h":"전체 화면과 대화 건너뛰기","t":"로비 위쪽과 설정 창에 '전체 화면' 버튼이 생겼어요(PC는 F11도 돼요). 스페이스바나 '건너뛰기' 버튼을 누르면 대화를 통째로 건너뛰어요. 건너뛰기 버튼은 이제 모든 대화에 나와요. 한 줄씩 넘길 때는 Enter 키나 화면을 누르면 되고, 성우 목소리가 나오는 중에도 바로 넘어가요."},{"h":"홈 화면에 설치해서 앱처럼","t":"로비 위쪽의 '설치' 버튼을 누르면 홈 화면에 아이콘이 생기고, 주소창 없이 전체 화면으로 열려요. 아이폰은 Safari의 공유 버튼에서 '홈 화면에 추가'를 누르면 돼요. 업데이트는 지금처럼 자동으로 받아요."},{"h":"폰·태블릿 화면 맞춤과 부드러움","t":"아이폰 SE부터 Pro Max, 갤럭시 S·A·플립·폴드, 아이패드·갤럭시탭, PC까지 화면 31가지로 확인했어요. 세로 폰에서 지명 글자가 임무 창과 겹치던 것, 가로 아이폰에서 '자동 저장' 표시가 겹치던 것, 긴 폰에서 위아래가 까맣게 비던 것을 고쳤어요. 느린 기기에서는 화질을 스스로 조절해 더 부드럽게 움직여요."},{"h":"목소리를 인물에 맞게 다시 맞췄어요","t":"예수님 목소리를 따뜻하고 차분한 높이로 바꿨어요. 지나치게 낮던 목소리들을 올리고, 같은 인물은 어느 이야기에서나 같은 목소리로 나오게 했어요."},{"h":"새 로비 화면과 모으는 재미","t":"첫 화면이 로비로 바뀌었어요. 달란트를 모아 스킨(124가지), 말씀 카드(성경 66권), 인물 카드를 모으고, 도전과제 50개와 새 미니게임 3개(말씀 순서 맞추기, 성경 퀴즈, 방주 동물 짝 찾기)를 즐겨 보세요. 매일 '오늘의 말씀'도 받을 수 있어요."},{"h":"저장 백업","t":"상점의 '저장 백업'에서 코드를 복사해 두면 다른 기기로 진행을 옮길 수 있어요. 로그인은 필요 없어요."},{"h":"새 인물 6명이 들어왔어요","t":"드보라, 사무엘, 엘리사, 예레미야, 세례 요한, 베드로. 인물마다 3장씩, 모두 18장이 새로 생겼어요. 이제 30명, 90장이에요."},{"h":"역사 모드에도 성경 순서대로","t":"드보라는 기드온 앞, 사무엘은 한나 다음, 엘리사는 엘리야 다음, 예레미야는 다니엘 앞, 세례 요한은 신약의 처음, 베드로는 예수님 다음에 이어져요."},{"h":"인물 목록을 성경 순서로","t":"인물 모드의 목록도 아담부터 성경 순서로 정리했어요. 새 인물에는 NEW 표시가 붙어 있어요."}],"newHeroes":["deborah","samuel","elisha","jeremiah","baptist","peter"]};
 const FB_CFG=null;
 /* ================= extra: 창조 장면 연출 + 평가 창 ================= */
 /* --- 창조 연출: 에덴 무대 위에 덮개를 그려, 날마다 한 겹씩 드러낸다 --- */
@@ -24572,7 +24579,7 @@ if($('fb')){const on=!!FB_CFG;['tfb','e-fb'].forEach(id=>{const b=$(id);if(!b)re
   if(its.length>N0){const m=document.createElement('button');m.type='button';m.className='btn ghost nmore';m.textContent='지난 소식 보기';m.addEventListener('click',()=>{L.querySelectorAll('.nit').forEach(d=>{d.hidden=false;});m.remove();});L.appendChild(m);}
   const KEY='fh_news_seen';
   const close=()=>{ov.hidden=true;try{localStorage.setItem(KEY,NEWS.ver);}catch(e){}};
-  const open=()=>{if(typeof keys!=='undefined')keys.clear();ov.hidden=false;$('news-ok').focus({preventScroll:true});ov.scrollTop=0;ov.firstElementChild.scrollTop=0;};
+  const open=()=>{if(typeof keys!=='undefined')keys.clear();ov.hidden=false;$('news-ok').focus({preventScroll:true});ov.scrollTop=0;ov.querySelector(".nlist").scrollTop=0;};
   $('news-ok').addEventListener('click',()=>{try{audioInit();SFX.click();}catch(e){}close();});
   ov.addEventListener('pointerdown',e=>{if(e.target===ov)close();});
   ['keydown','keyup'].forEach(ev=>ov.addEventListener(ev,e=>{e.stopPropagation();if(ev==='keydown'&&(e.key==='Escape'||e.key==='Enter'))close();}));
@@ -25015,7 +25022,7 @@ const FXS=(function(){
 const MUSL={"pastoral":1,"eden":1,"hymn":1,"hymn2":1,"holy":1,"holy2":1,"prayer":1,"prayer2":1,"lament":1,"lament2":1,"battle":1,"march":1,"storm":1,"dread":1,"tense":1,"tense2":1,"palace":1,"festival":1,"joy":1,"desert":1,"journey":1,"sea":1,"night":1,"victory":1};
 /* ================= 녹음 배경음악 =================
    music/<이름>.mp3 (FreePD, CC0). 목록과 자르는 구간은 src/music.json, 만드는 도구는 tools/mkmusic.py.
-   새 장(300번 이상)에서 장면 분위기 이름(mus)에 맞는 곡을 튼다. 곡을 받는 동안이나 못 받았을 때는 예전 합성 음악이 그대로 난다. */
+   모든 장에서 장면 분위기 이름(mus)에 맞는 곡을 튼다. 처음 만든 장들은 아래 MOOD가 단계마다 분위기를 정한다. 곡을 받는 동안이나 못 받았을 때는 예전 합성 음악이 그대로 난다. */
 const RecMus=(function(){
   const BASE='music/',VER='1',LV=1.3;
   const url={},st={};               /* st: 1 받는 중, 2 준비됨, 3 실패 */
@@ -25023,7 +25030,30 @@ const RecMus=(function(){
   const ALIAS={court:'palace',story:'journey'};
   /* 이름이 있어도 합성 악보가 없는 분위기는 비슷한 곡으로 (전에는 소리가 끊겼음) */
   const mt0=musicTrack;musicTrack=function(){const t=mt0();if(cur&&held)return null;return t&&!BGM[t]?(ALIAS[t]||'journey'):t;};
-  function pick(){if(!G||G.scene!=='play'||(G.chapter||0)<300)return '';const t=mt0();if(!t)return '';const n=ALIAS[t]||t,v=n+'2';
+  /* 분위기가 없거나 어울리지 않던 옛 단계의 곡 (이야기 단계 이름 → 분위기) */
+  const MOOD={};{const T={
+    pastoral:'jesse sheep m1_well m1_jethro m1_flock e1_widow e1_sticks js1_sheaves js1_jacob js2_work d1_garden',
+    holy:'samuel m1_bush m1_call e2_fire e3_whisper e3_chariot j2_captain j1_ark d1_king js2_pharaoh',
+    journey:'errand e3_elisha js1_dothan j1_officers m2_aaron',
+    march:'eliab saul j2_march j2_shout j2_lead j3_gibeon',
+    desert:'stones e1_brook js1_market',
+    tense:'goliath c2_harp c2_spear c3_ezel m3_camp m3_staff j1_spies js2_wife js2_flee js3_spies d1_arioch e2_rain',
+    hymn:'c2_jonathan c3_call m2_elders e2_stones e2_water j1_stones j1_gilgal j3_shechem j2_rahab js2_butler d1_steward',
+    festival:'c2_song m3_song js3_feast',
+    night:'c2_escape c3_adullam c3_cave js2_keeper js2_baker',
+    prayer:'e1_son d1_pray d3_pray',
+    dread:'m2_passover m2_nile d2_king d2_read d3_den d2_palace',
+    palace:'m2_pharaoh e1_ahab e2_obadiah d1_gate d2_call d3_darius js3_store js3_court js3_sacks',
+    lament:'e3_broom gi1_oppress gi1x_prophet',
+    storm:'e3_storm',
+    sea:'m3_return',
+    joy:'j3_finish',
+    eden:'e3_jordan',
+    tense2:'es3x_fall jo3_cry ab3_wood'};for(const m in T)for(const id of T[m].split(' '))MOOD[id]=m;}
+  const OLD={title:'journey',egypt:'desert'};
+  function pick(){if(!G||G.scene!=='play')return '';let t=mt0();if(!t)return '';
+    if(G.storm)t='storm';else if(t!=='battle'&&!G.duel&&!G.survive)t=MOOD[qid()]||t; /* 싸움·위기는 그대로 */
+    const n=ALIAS[t]||OLD[t]||t,v=n+'2';
     if(!MUSL[n])return '';return MUSL[v]&&G.chapter%2===0?v:n;}
   function load(n){if(st[n]||!window.fetch||location.protocol==='file:')return;st[n]=1;
     fetch(BASE+n+'.mp3?v='+VER).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>{url[n]=URL.createObjectURL(b);st[n]=2;}).catch(()=>{st[n]=3;});}
@@ -25052,7 +25082,7 @@ const RecMus=(function(){
     return mu0();};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const a of els)if(a)a.pause();});
   /* 장을 열 때 그 장에 나오는 첫 곡들을 미리 받는다 */
-  const sc0=startChapter;startChapter=function(n,keep){const r=sc0(n,keep);if(n>=300)setTimeout(()=>{const c=STORY.ch[n],seen=new Set();for(const s of (c&&c.steps)||[]){const p=scenePreset(s),m=p&&p.mus;if(m){const b=ALIAS[m]||m,x=MUSL[b+'2']&&n%2===0?b+'2':b;if(MUSL[x])seen.add(x);}if(seen.size>=3)break;}seen.forEach(load);},1500);return r;};
+  const sc0=startChapter;startChapter=function(n,keep){const r=sc0(n,keep);setTimeout(()=>{const c=STORY.ch[n],seen=new Set();for(const s of c?c.steps:QUESTS.filter(q=>q.ch===n)){const p=c&&scenePreset(s),m=MOOD[s.id]||(p&&p.mus);if(m){const b=ALIAS[m]||OLD[m]||m,x=MUSL[b+'2']&&n%2===0?b+'2':b;if(MUSL[x])seen.add(x);}if(seen.size>=3)break;}seen.forEach(load);},1500);return r;};
   return {state:()=>({cur,st,held,blocked,k,paused:els[k]&&els[k].paused,t:els[k]&&els[k].currentTime}),load};
 })();
 
