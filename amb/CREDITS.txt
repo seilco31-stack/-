@@ -1,0 +1,1 @@
+배경 소리 19가지는 이 저장소 sfx/ 폴더의 녹음(모두 CC0, 출처는 sfx/CREDITS.txt)을 겹쳐 만들었습니다. 도구: tools/mkamb.py
