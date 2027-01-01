@@ -705,6 +705,92 @@ body.lobby-on #title{visibility:hidden}
 
 .vd-h{padding:0 14px;font-size:13px;line-height:1.4;color:#e8c27a}
 
+/* ===== 권별 이야기: 책장(#shelf)과 펼친 책(#bko) ===== */
+.modes{flex-wrap:wrap}.modes button{min-width:30%;white-space:nowrap}
+#shelf,#bko{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;color:#efe6cf;touch-action:pan-y}
+#shelf[hidden],#bko[hidden]{display:none}
+#shelf{z-index:82;background:radial-gradient(120% 80% at 50% 0,#3a2614 0,#1d130a 55%,#0f0a05 100%);--sh:138px;--sw:36px}
+.sf-wrap{max-width:1120px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(14px,env(safe-area-inset-right,0px)) 56px max(14px,env(safe-area-inset-left,0px))}
+.sf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sf-h{font:800 30px var(--f-display);margin:0 0 4px;color:#ffd56a}
+.sf-sub{color:#cbbf9f;font-size:13.5px;line-height:1.5}
+.sf-x{align-self:flex-start;flex:none;padding:10px 18px!important;font-size:14px!important}
+.sf-prog{margin:10px 0 2px;font-size:13px;font-weight:700;color:#e8c27a}
+.sf-case{margin:16px 0 0;padding:0 0 4px;border:1px solid #000;border-radius:4px;background:linear-gradient(180deg,#2b1b0d,#20140a);box-shadow:inset 0 0 0 2px #5c3f20,inset 0 0 0 3px #000,inset 0 0 40px rgba(0,0,0,.6),0 10px 30px rgba(0,0,0,.5)}
+.sf-plate{display:flex;align-items:baseline;gap:8px;margin:0 3px;padding:9px 14px 8px;background:linear-gradient(180deg,#6b4a26,#4a3018);border-bottom:1px solid #000;color:#ffe7ae;border-radius:2px 2px 0 0}
+.sf-plate b{font:800 18px var(--f-display);letter-spacing:.2em}.sf-plate span{font-size:12px;color:#e0cfa4}
+.sf-row{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:3px;padding:10px 12px 0;
+  background:repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--sh) + 10px),#8a6232 calc(var(--sh) + 10px),#6b4a26 calc(var(--sh) + 13px),#4a3018 calc(var(--sh) + 21px),rgba(0,0,0,.6) calc(var(--sh) + 21px),transparent calc(var(--sh) + 30px))}
+.sf-cell{height:var(--sh);margin-bottom:30px;display:flex;align-items:flex-end}
+.sf-cat{width:22px;justify-content:center;align-items:stretch}
+.sf-cat span{writing-mode:vertical-rl;text-orientation:upright;display:flex;align-items:center;justify-content:center;width:100%;margin:6px 0 0;font:700 11px var(--f-ui);letter-spacing:.08em;color:#d9c79a;background:linear-gradient(90deg,#3a2612,#52381c 50%,#3a2612);border:1px solid #000;border-bottom:0;border-radius:3px 3px 0 0;box-shadow:inset 0 0 0 1px rgba(232,194,122,.18)}
+.sf-sp{position:relative;flex:none;width:calc(var(--sw) + var(--dw,0px));height:calc(var(--sh) - 14px + var(--dh,0px));padding:0;border:1px solid #000;border-bottom:0;border-radius:3px 3px 1px 1px;cursor:pointer;color:#f6e3ae;
+  background:linear-gradient(90deg,var(--c2) 0,var(--c1) 16%,color-mix(in srgb,var(--c1) 82%,#fff) 46%,var(--c1) 80%,var(--c2) 100%);
+  box-shadow:inset 0 14px 0 -11px rgba(232,194,122,.85),inset 0 -22px 0 -19px rgba(232,194,122,.85),inset 0 0 0 1px rgba(255,255,255,.06),1px 0 0 rgba(0,0,0,.5);
+  display:flex;align-items:center;justify-content:center;transition:transform .18s ease,filter .18s ease;font:inherit;-webkit-tap-highlight-color:transparent}
+.sf-sp:hover,.sf-sp:focus-visible{transform:translateY(-8px);filter:brightness(1.18);outline:none}
+.sf-sp:focus-visible{box-shadow:inset 0 14px 0 -11px rgba(232,194,122,.85),inset 0 -22px 0 -19px rgba(232,194,122,.85),0 0 0 2px #ffd56a}
+.sf-sp.out{transform:translateY(-20px);filter:brightness(1.25)}
+.sf-n{writing-mode:vertical-rl;text-orientation:upright;font:800 13.5px var(--f-display);letter-spacing:.04em;text-shadow:0 1px 0 rgba(0,0,0,.6);white-space:nowrap}
+.sf-sp.long .sf-n{font-size:11.5px;letter-spacing:0}
+.sf-p{position:absolute;left:4px;right:4px;bottom:5px;height:4px;border-radius:2px;background:rgba(0,0,0,.45);overflow:hidden}
+.sf-p::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--k,0) * 100%);background:linear-gradient(90deg,#f4e1ac,#e8b84a)}
+.sf-seal{position:absolute;top:-7px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:800 11px/1 var(--f-ui);font-style:normal;color:#1a1208;background:linear-gradient(180deg,#f4e1ac,#c9973a);border:1px solid #000}
+.sf-sp.done{filter:saturate(1.15) brightness(1.08)}
+.sf-foot{margin-top:16px;font-size:12.5px;color:#b8ad92;line-height:1.5}
+@media (max-width:560px){#shelf{--sh:122px;--sw:31px}.sf-h{font-size:25px}.sf-row{padding:8px 8px 0;column-gap:2px}.sf-cat{width:19px}.sf-n{font-size:12.5px}.sf-sp.long .sf-n{font-size:10.5px}}
+@media (max-height:520px){#shelf{--sh:112px}.sf-wrap{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}.sf-h{font-size:22px}}
+
+#bko{z-index:84;background:rgba(8,5,2,.9);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.bk-bar{flex:none;align-self:stretch;display:flex;justify-content:flex-end;padding:calc(env(safe-area-inset-top,0px) + 10px) max(12px,env(safe-area-inset-right,0px)) 8px 12px}
+.bk-x{padding:9px 18px!important;font-size:14px!important;align-self:auto!important}
+.sbk{position:relative;flex:1 1 auto;min-height:0;display:flex;margin:0 auto calc(env(safe-area-inset-bottom,0px) + 14px);perspective:2000px;color:#2a1c0e}
+.sbk.two{width:min(960px,96vw);max-height:620px}.sbk.one{width:min(560px,94vw)}
+.bk-page{position:relative;flex:1 1 0;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:22px 24px 26px;background:#f3e8cf;border:1px solid #000;box-shadow:0 14px 40px rgba(0,0,0,.6);user-select:none}
+.sbk.two .bk-l{border-right:0;border-radius:6px 0 0 6px;background:linear-gradient(90deg,#efe2c4 0,#f5ecd6 70%,#e2d3b0 100%)}
+.sbk.two .bk-r{border-radius:0 6px 6px 0;background:linear-gradient(90deg,#dccda8 0,#f5ecd6 9%,#f3e8cf 100%)}
+.sbk.one .bk-r{border-radius:3px 8px 8px 3px;background:linear-gradient(90deg,#dccda8 0,#f5ecd6 5%,#f3e8cf 100%);padding:18px 18px 24px}
+.sbk.two:not(.open) .bk-l{opacity:0}.sbk.two.opening .bk-l{opacity:1;transition:opacity .2s ease .88s}.sbk.two.open .bk-l{opacity:1}
+.bk-cover{position:absolute;top:0;bottom:0;right:0;width:100%;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.bk-cf,.bk-cb{position:absolute;inset:0;border:1px solid #000;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk-cf{border-radius:3px 8px 8px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#f6e3ae;padding:20px;
+  background:linear-gradient(90deg,var(--c2) 0,var(--c1) 7%,color-mix(in srgb,var(--c1) 88%,#fff) 50%,var(--c1) 100%);box-shadow:inset 0 0 0 10px rgba(0,0,0,.12),inset 0 0 0 12px rgba(232,194,122,.7),inset 0 0 0 13px rgba(0,0,0,.4),0 14px 40px rgba(0,0,0,.6)}
+.bk-cb{transform:rotateY(180deg);border-radius:6px 0 0 6px;background:linear-gradient(90deg,#efe2c4 0,#f5ecd6 70%,#e2d3b0 100%)}
+.sbk.two .bk-cover{width:50%}
+.sbk.open .bk-cover{display:none}
+.bk-ck{font:700 12.5px var(--f-ui);letter-spacing:.2em;color:#e8cf96}
+.bk-cn{font:800 clamp(30px,7vw,52px) var(--f-display);letter-spacing:.08em;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.bk-cl{width:56px;height:3px;background:linear-gradient(90deg,transparent,#e8c27a,transparent)}
+.bk-k{font:700 12px var(--f-ui);letter-spacing:.08em;color:#8a6a3a}
+.bk-h{font:800 34px var(--f-display);margin:6px 0 8px;color:#3a2410}
+.bk-sum{font-size:16px;line-height:1.7;margin:0 0 14px;color:#3a2a18}
+.bk-v{margin:0 0 14px;padding:12px 14px;border-left:3px solid #b8862e;background:rgba(184,134,46,.12);font:700 15.5px/1.7 var(--f-display);color:#3a2410}
+.bk-v cite{display:block;margin-top:6px;font:600 12px var(--f-ui);font-style:normal;color:#8a6a3a}
+.bk-pg{font-size:13px;font-weight:700;color:#6a4a22;margin-bottom:12px}
+#bko .btn{align-self:stretch;text-align:center}
+.bk-go,.bk-start{display:block;width:100%;font-size:18px;padding:14px 16px;background:linear-gradient(180deg,#f4e1ac,#b8904a)!important;color:#1a1208!important;text-shadow:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 3px 10px rgba(60,40,16,.35)!important}
+.bk-gs{display:block;margin-top:3px;font:700 12.5px var(--f-ui);letter-spacing:0;color:#4a3210}
+.bk-list{margin-top:4px}.sbk.one .bk-list{margin-top:22px}
+.bk-lh,.bk-lh2{font:800 13px var(--f-ui);letter-spacing:.06em;color:#6a4a22;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(106,74,34,.35)}
+.bk-lh3{margin-top:16px}
+.bk-lh2{border:0;padding:0;margin:14px 0 6px}
+.bk-st{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;width:100%;min-height:52px;margin:0 0 6px;padding:8px 10px;text-align:left;font:inherit;color:#2a1c0e;cursor:pointer;border:1px solid rgba(106,74,34,.45);border-radius:4px;background:rgba(255,255,255,.45)}
+.bk-st:hover,.bk-st:focus-visible{background:#fff8e2;border-color:#b8862e;outline:none}
+.bk-no{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;font:800 12px var(--f-ui);color:#f6e3ae;background:linear-gradient(180deg,var(--c1),var(--c2))}
+.bk-sm{min-width:0}.bk-stt{display:block;font:800 16px var(--f-display);color:#2a1c0e}.bk-sts{display:block;font-size:12px;color:#6a553a;line-height:1.45;margin-top:1px}
+.bk-ok{font-weight:800;color:#3f7a3a;font-size:15px}.bk-st.ok{background:rgba(214,232,196,.55)}
+.bk-top{display:flex;align-items:flex-end;gap:14px;margin:8px 0 10px}
+.bk-hero{width:84px;height:105px;flex:none;border:1px solid rgba(106,74,34,.45);border-radius:4px;background:radial-gradient(circle at 50% 38%,#fff8e2,#e6d6ae)}
+.bk-sh{font:800 27px/1.25 var(--f-display);margin:0 0 4px;color:#3a2410}
+.bk-who{font-size:13px;font-weight:700;color:#8a6a3a}
+.bk-br{font-size:15px;line-height:1.75;margin:10px 0 2px;color:#3a2a18}
+.bk-chips{display:flex;flex-wrap:wrap;gap:6px}.bk-chips span{padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#3a2410;background:rgba(184,134,46,.18);border:1px solid rgba(138,106,58,.4)}
+.bk-oth{margin-top:12px;font-size:12.5px;color:#6a553a}
+.bk-start{margin-top:18px}.bk-back{display:block;width:100%;margin-top:8px;font-size:14px!important}
+@media (max-width:699px){.bk-h{font-size:29px}.bk-sh{font-size:23px}}
+@media (max-height:520px){.bk-bar{padding-top:calc(env(safe-area-inset-top,0px) + 6px);padding-bottom:4px}.bk-page{padding:14px 18px 16px}.bk-h{font-size:26px;margin:2px 0 4px}.bk-sum{font-size:14.5px;margin-bottom:8px}.bk-v{padding:8px 12px;font-size:14px;margin-bottom:8px}.bk-go,.bk-start{padding:10px 14px;font-size:16px}.bk-hero{width:64px;height:80px}.bk-sh{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.sf-sp{transition:none}}
+
 /* ---- 홈 화면 설치 버튼(로비 위쪽 칩) + 아이폰 안내 ---- */
 #pwa-btn{cursor:pointer;color:#f0d890;font-weight:700;min-height:40px}
 #pwa-btn[hidden],#pwa-tip[hidden]{display:none}
@@ -3954,13 +4040,13 @@ function endChapter(n){
   $('s-lv').textContent=G.player.lv;$('s-kill').textContent=G.kills;
   const st=e.stat();$('s-x').textContent=st[0];$('s-xk').textContent=st[1];
   const nx=$('next-ch'),en=$('e-n');en.textContent='';
-  const hn=histRun?histNextCh(n):0;const hasNext=histRun?!!hn:!!nextChOf(n);
-  if(hasNext){nx.hidden=false;nx.textContent=histRun?(CHAPTERS[hn].hero!==CHAPTERS[n].hero?'다음 이야기 · '+HEROES[CHAPTERS[hn].hero].name:CHAPTERS[hn].title+' 계속'):e.next+' 계속';}
-  else{nx.hidden=true;const b=document.createElement('b');b.textContent=histRun?'성경 이야기':HEROES[CHAPTERS[n].hero].name+' 이야기';en.append(b,'를 모두 마쳤어요');}
+  const hn=shelfRun?shelfNextCh(n):histRun?histNextCh(n):0;const hasNext=(shelfRun||histRun)?!!hn:!!nextChOf(n);shelfEnd(n);
+  if(hasNext){nx.hidden=false;nx.textContent=shelfRun?'다음 이야기 · '+CHAPTERS[hn].title:histRun?(CHAPTERS[hn].hero!==CHAPTERS[n].hero?'다음 이야기 · '+HEROES[CHAPTERS[hn].hero].name:CHAPTERS[hn].title+' 계속'):e.next+' 계속';}
+  else{nx.hidden=true;const b=document.createElement('b');b.textContent=shelfRun?shelfRun+' 이야기':histRun?'성경 이야기':HEROES[CHAPTERS[n].hero].name+' 이야기';en.append(b,'를 모두 마쳤어요');}
   $('end').hidden=false;SFX.level();(hasNext?nx:$('again')).focus();
 }
 function levelTo(p,lv){while(p.lv<lv){p.lv++;p.maxHp+=12;}p.hp=p.maxHp;}
-function startChapter(n,keep){if(!window.__hg)histRun=false;window.__hg=0;setTimeout(vPreload,0);
+function startChapter(n,keep){if(!window.__hg)histRun=false;window.__hg=0;if(!window.__sg)shelfRun='';window.__sg=0;setTimeout(vPreload,0);
   const ch=CHAPTERS[n];
   const prev=keep?G.player:null;
   initGame();G.hero=ch.hero;selHero=ch.hero;
@@ -15803,7 +15889,7 @@ $('quest').addEventListener('click',()=>{if(!TOUCH)return;const q=$('quest');q.c
 document.addEventListener('touchmove',e=>{if(!e.target.closest('.ov'))e.preventDefault();},{passive:false});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();input.btnFire=false;joyReset();if(AC&&AC.state==='running')AC.suspend().catch(()=>{});}else if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});});
 
-$('next-ch').addEventListener('click',()=>{audioInit();if(histRun){const n2=histNextCh(G.endedCh);if(n2){$('end').hidden=true;if(CHAPTERS[n2].hero!==CHAPTERS[G.endedCh].hero)histStart(n2,false);else histGo(n2,true);}return;}startChapter(nextChOf(G.endedCh||1)||G.endedCh||1,true);});
+$('next-ch').addEventListener('click',()=>{audioInit();if(shelfRun){const n2=shelfNextCh(G.endedCh);if(n2){$('end').hidden=true;shelfGo(n2);}return;}if(histRun){const n2=histNextCh(G.endedCh);if(n2){$('end').hidden=true;if(CHAPTERS[n2].hero!==CHAPTERS[G.endedCh].hero)histStart(n2,false);else histGo(n2,true);}return;}startChapter(nextChOf(G.endedCh||1)||G.endedCh||1,true);});
 $('again').addEventListener('click',()=>{$('end').hidden=true;document.body.classList.remove('ended','minigame','snakegame');document.body.classList.add('title');for(const k in hud)delete hud[k];$('dlg').hidden=true;setTitleScene(selHero);applyHeroUI();$('title').hidden=false;$('start').focus();});
 
 /* ===== v22 STAGE MAPS: dedicated, hand-composed set maps for story heroes ===== */
@@ -24525,7 +24611,7 @@ stageSteps({
 });
 
 stageApply();
-const NEWS={"ver":"2026-12-31c","title":"업데이트 소식","date":"2026년 12월 31일","items":[{"h":"장면 영상이 모두 38편으로","t":"요셉, 이삭, 드보라, 사울, 욥, 느헤미야, 히스기야, 요시야, 예레미야, 에스겔, 에스라, 세례 요한, 베드로, 스데반, 요한과 선지서, 편지들까지 17편이 새로 나와요. 이야기에서 한 번 보면 영상관에서 다시 볼 수 있어요."},{"h":"예전 영상도 새 목소리와 긴 여운으로","t":"다윗과 골리앗, 갈라진 홍해처럼 먼저 나온 영상들의 해설을 새 목소리로 바꾸고, 마지막 장면이 천천히 머물다 어두워지게 다듬었어요."},{"h":"새 장면 영상 12편","t":"아브라함, 야곱, 기드온, 삼손, 룻, 한나, 사무엘, 솔로몬, 엘리사, 에스더, 마리아, 바울의 가장 중요한 순간이 영상으로 나와요. 이야기에서 한 번 보면 로비의 영상관에서 언제든 다시 볼 수 있어요."},{"h":"모든 대사를 연기하는 새 목소리로","t":"해설과 하나님의 음성, 예수님, 그리고 인물 500여 명의 대사 6,166줄을 처음부터 다시 녹음했어요. 줄마다 그 장면의 마음에 맞게 연기하고, 같은 인물은 이야기 끝까지 같은 목소리예요."},{"h":"목소리가 없던 장에도 목소리가","t":"새로 나온 이야기들처럼 글자만 나오던 3,000여 줄에도 이제 모두 목소리가 나와요. 150장 전체를 목소리로 들을 수 있어요."},{"h":"대화가 건너뛰어지지 않아요","t":"휴대폰에서 '건너뛰기'를 화면 왼쪽 위로 옮겼어요. 대화를 연달아 눌러도 한 줄씩 차례로 넘어가요."},{"h":"목소리가 빠지지 않고 바로 나와요","t":"인터넷이 느릴 때 하나님의 음성이나 해설이 소리 없이 지나가던 문제를 고쳤어요. 아브라함, 다윗, 바울처럼 이야기 중간에 목소리가 바뀌던 인물도 한 목소리로 맞췄어요."},{"h":"장소마다 배경 소리가 들려요","t":"들판의 새와 양, 장터의 사람들, 왕궁의 발소리, 동굴의 물방울처럼 장소에 맞는 소리 19가지가 새로 들어왔어요."},{"h":"이야기가 멈추던 곳을 고쳤어요","t":"삼손 1장에서 사자를 이긴 뒤 이야기가 엉뚱하게 바뀌어 더 나아가지 못하던 문제를 고쳤어요. 음악 놀이와 뱀 놀이도 몇 번 놓치면 쉬워지고, 이야기가 이어져요."},{"h":"처음 이야기들에도 새 음악이 나와요","t":"다윗, 모세, 예수님 같은 처음 이야기들에도 장면에 맞는 새 배경음악이 나와요."},{"h":"휴대폰 화면을 더 편하게 다듬었어요","t":"소식, 설정, 도전과제, 스킨 창에서 글자나 단추가 잘리던 곳을 고쳤어요."},{"h":"무덤의 돌이 옆으로 굴러가요","t":"예수님의 '부활의 아침' 영상에서 무덤을 막은 돌이 앞으로 넘어지지 않고 왼쪽으로 굴러가도록 고쳤어요. 홍보영상의 같은 장면도 바꾸었어요."},{"h":"대화가 저절로 넘어가던 문제를 고쳤어요","t":"휴대폰에서 대화 단추를 누르면 이야기가 통째로 건너뛰어지던 곳이 있었어요. 이제 어느 장에서나 첫 대사부터 차례로 나와요."},{"h":"이야기를 성경에 더 가깝게 고쳤어요","t":"개역개정 성경에 없던 장면을 성경대로 바꾸었어요. 노아, 이삭의 혼인, 에스더와 하닥, 베들레헴의 밤, 느헤미야의 성벽 장면이 달라졌어요. 이야기를 이으려고 넣은 말에는 '성경 구절 아님' 표시가 붙어요. 말씀 카드는 성경 글자 그대로예요. 고친 대사는 다시 녹음할 때까지 자막으로 나와요."},{"h":"이제 성경 66권을 모두 이야기로 만나요","t":"새 인물 칸 '편지들'이 생겼어요. 바울과 디도, 디모데, 야고보, 유다, 요한이 되어 편지를 쓰고 나르는 다섯 장이에요. 하나님의 전신 갑주도 직접 모아 보세요. 솔로몬 이야기에는 봄 포도원의 노래 '아가'가 더해졌어요. 새 대사는 아직 자막으로 나와요."},{"h":"새 이야기에 음악과 효과음이 들어왔어요","t":"새로 생긴 장마다 장면에 어울리는 배경음악이 흐르고, 마른 뼈가 맞춰지는 소리, 반석에서 물이 솟는 소리, 나팔 소리 같은 효과음이 대사에 맞춰 나와요."},{"h":"옛 사사들과 소선지자들을 만나요","t":"옷니엘과 에훗, 입다, 둘로 나뉜 나라, 예레미야의 눈물의 노래가 들어왔어요. 새로 생긴 '소선지자들'에서는 아모스부터 말라기까지 차례로 만날 수 있어요. 새 대사는 아직 자막으로 나와요."},{"h":"빠져 있던 이야기들을 채웠어요","t":"갈대 상자의 모세, 광야의 하갈과 이스마엘, 다윗과 아비가일, 길보아의 사울, 아덴과 에베소의 바울, 다비다를 살린 베드로가 새로 들어왔어요. 예수님 이야기에는 베데스다 못, 옷자락을 만진 여인, 바디매오, 빌라도의 재판이 더해졌어요. 새 대사는 아직 자막으로 나와요."},{"h":"새 인물 6명이 들어왔어요","t":"욥, 요시야, 에스겔, 에스라, 스데반, 사도 요한을 만날 수 있어요. 마른 뼈의 골짜기와 새 예루살렘까지 새 장 18개예요. 이제 창세기부터 요한계시록까지 이야기가 이어져요. 새 대사는 아직 자막으로 나와요."},{"h":"다니엘 · 여호수아 · 요셉 · 엘리야 이야기가 길어졌어요","t":"새 장 9개가 들어왔어요. 풀무불 속의 네 사람과 큰 나무의 꿈, 아이 성과 갈렙의 산지, 고센으로 온 가족과 야곱의 축복, 나봇의 포도원을 만나 보세요. 전에 하던 진행은 그대로 남아 있어요. 새 대사는 아직 자막으로 나와요."},{"h":"홍보영상 \"그들이 온다\"를 게임에서 볼 수 있어요","t":"로비의 '영상관' 맨 앞에서 볼 수 있어요. 처음 시작한 분은 로비에 '홍보영상' 버튼이 바로 보여요. 소리를 켜고 봐 주세요."},{"h":"다윗 · 모세 · 예수님 이야기가 길어졌어요","t":"새 장 11개가 들어왔어요. 다윗은 왕이 된 뒤 솔로몬에게 왕위를 물려줄 때까지, 모세는 홍해를 건넌 뒤 느보 산까지, 예수님은 니고데모와 우물가의 여인, 비유 이야기, 나사로까지 이어져요. 전에 하던 진행은 그대로 남아 있어요. 새 대사는 아직 자막으로 나오고, 목소리는 1월에 녹음할 예정이에요."},{"h":"이야기 속에서 직접 하는 놀이","t":"만나 거두기, 들린 손, 언약궤 메기, 잃은 양 찾기, 씨 뿌리기처럼 이야기에 맞는 놀이가 나와요. 못 해도 벌은 없고, 다시 할수록 쉬워져요. 한 번 만난 놀이는 로비의 미니게임에서 바로 다시 할 수 있어요."},{"h":"말하는 사람의 얼굴이 보여요","t":"대화 창에 말하는 사람의 얼굴이 크게 나오고, 기쁨과 슬픔 같은 표정이 바뀌어요. 대화가 얼마나 남았는지도 숫자로 보여요."},{"h":"장면 영상을 인물별로, 자막과 함께","t":"주요 장면 영상 9편에 처음부터 끝까지 자막을 넣었어요. '인물 고르기'에서 인물을 누르면 그 인물의 장면 영상을 바로 다시 볼 수 있고, 영상관에도 인물 이름이 보여요. 이야기에서 한 번 본 영상부터 열려요."},{"h":"주요 장면 영상 8편이 새로 나왔어요","t":"천지창조, 노아의 홍수, 갈라진 바다, 무너진 여리고 성, 갈멜산에 내린 불, 요나와 큰 물고기, 사자 굴의 다니엘, 부활의 아침. 이야기에서 그 장면에 이르면 영상이 나와요. '건너뛰기' 버튼이나 스페이스바로 넘길 수 있고, 한 번 본 영상은 로비의 영상관에서 다시 볼 수 있어요."},{"h":"장면마다 진짜 같은 효과음이 나요","t":"천둥, 파도, 양 울음, 나팔, 무너지는 성벽, 닭 울음처럼 이야기에 나오는 소리 107가지를 새로 넣었어요. 해설이 그 말을 읽는 순간에 맞춰 소리가 나요. 목소리가 잘 들리도록 효과음은 조금 작게 깔리고, 설정에서 효과음 크기를 바꿀 수 있어요."},{"h":"본 영상을 다시 보는 영상관","t":"로비의 '영상관'에서 이야기 속에서 본 영상을 언제든 다시 볼 수 있어요. 아직 못 본 영상은 잠겨 있고, 이야기에서 보면 열려요."},{"h":"인물이 나이를 먹으면 목소리도 바뀌어요","t":"소년 다윗, 어린 시절과 중년·노년의 사무엘, 소년 이삭과 눈이 어두워진 노년의 이삭, 늙은 야곱·아브라함·여호수아·다니엘·바울·예레미야까지, 이야기 속 나이에 맞는 목소리로 다시 녹음했어요."},{"h":"중요한 장면의 연기를 다시 했어요","t":"국어책 읽듯 밋밋하던 외침과 고백, 갑자기 튀던 해설을 다시 녹음했어요. '속으로', '울며' 같은 지문을 목소리가 소리 내어 읽던 것도 모두 고쳤어요."},{"h":"인물 성격에 맞게 목소리를 다시 맞췄어요","t":"인물마다 나이와 성격을 정리하고 목소리 높낮이를 재서 다시 배역했어요. 삼손은 굵고 힘 있게, 노년의 사무엘은 깊고 묵직하게, 어린 사무엘은 아이 목소리로, 한나는 차분한 어른 목소리로, 천사는 맑고 단정한 목소리로 바뀌었어요. 엘리사·솔로몬·여호수아·세례 요한 등 82곳을 고쳤고, 한 이야기 안에서 서로 다른 사람이 같은 목소리로 들리던 것도 정리했어요."},{"h":"성우 목소리가 완전히 새로워졌어요","t":"모든 대사(약 3,100줄)를 감정 연기를 하는 AI 성우 목소리로 다시 녹음했어요. 해설은 깊고 힘 있는 목소리로, 하나님의 음성은 성전에 울리듯 낮고 웅장하게, 예수님은 따뜻하고 무게 있는 목소리로 바꿨어요. 인물마다 한 목소리를 끝까지 써서 누가 말하는지 바로 알 수 있어요."},{"h":"전체 화면과 대화 건너뛰기","t":"로비 위쪽과 설정 창에 '전체 화면' 버튼이 생겼어요(PC는 F11도 돼요). 스페이스바나 '건너뛰기' 버튼을 누르면 대화를 통째로 건너뛰어요. 건너뛰기 버튼은 이제 모든 대화에 나와요. 한 줄씩 넘길 때는 Enter 키나 화면을 누르면 되고, 성우 목소리가 나오는 중에도 바로 넘어가요."},{"h":"홈 화면에 설치해서 앱처럼","t":"로비 위쪽의 '설치' 버튼을 누르면 홈 화면에 아이콘이 생기고, 주소창 없이 전체 화면으로 열려요. 아이폰은 Safari의 공유 버튼에서 '홈 화면에 추가'를 누르면 돼요. 업데이트는 지금처럼 자동으로 받아요."},{"h":"폰·태블릿 화면 맞춤과 부드러움","t":"아이폰 SE부터 Pro Max, 갤럭시 S·A·플립·폴드, 아이패드·갤럭시탭, PC까지 화면 31가지로 확인했어요. 세로 폰에서 지명 글자가 임무 창과 겹치던 것, 가로 아이폰에서 '자동 저장' 표시가 겹치던 것, 긴 폰에서 위아래가 까맣게 비던 것을 고쳤어요. 느린 기기에서는 화질을 스스로 조절해 더 부드럽게 움직여요."},{"h":"목소리를 인물에 맞게 다시 맞췄어요","t":"예수님 목소리를 따뜻하고 차분한 높이로 바꿨어요. 지나치게 낮던 목소리들을 올리고, 같은 인물은 어느 이야기에서나 같은 목소리로 나오게 했어요."},{"h":"새 로비 화면과 모으는 재미","t":"첫 화면이 로비로 바뀌었어요. 달란트를 모아 스킨(124가지), 말씀 카드(성경 66권), 인물 카드를 모으고, 도전과제 50개와 새 미니게임 3개(말씀 순서 맞추기, 성경 퀴즈, 방주 동물 짝 찾기)를 즐겨 보세요. 매일 '오늘의 말씀'도 받을 수 있어요."},{"h":"저장 백업","t":"상점의 '저장 백업'에서 코드를 복사해 두면 다른 기기로 진행을 옮길 수 있어요. 로그인은 필요 없어요."},{"h":"새 인물 6명이 들어왔어요","t":"드보라, 사무엘, 엘리사, 예레미야, 세례 요한, 베드로. 인물마다 3장씩, 모두 18장이 새로 생겼어요. 이제 30명, 90장이에요."},{"h":"역사 모드에도 성경 순서대로","t":"드보라는 기드온 앞, 사무엘은 한나 다음, 엘리사는 엘리야 다음, 예레미야는 다니엘 앞, 세례 요한은 신약의 처음, 베드로는 예수님 다음에 이어져요."},{"h":"인물 목록을 성경 순서로","t":"인물 모드의 목록도 아담부터 성경 순서로 정리했어요. 새 인물에는 NEW 표시가 붙어 있어요."}],"newHeroes":["deborah","samuel","elisha","jeremiah","baptist","peter"]};
+const NEWS={"ver":"2027-01-01a","title":"업데이트 소식","date":"2027년 1월 1일","items":[{"h":"권별 이야기: 성경 66권 책장","t":"처음 화면에 \"권별 이야기\"가 생겼어요. 창세기부터 요한계시록까지 66권이 책장에 꽂혀 있고, 책을 누르면 꺼내져 펼쳐지면서 그 책의 이야기를 소개해요. 어느 책이든 바로 시작할 수 있고, 마친 이야기는 인물 모드와 역사 모드에도 함께 기록돼요."},{"h":"장면 영상이 모두 38편으로","t":"요셉, 이삭, 드보라, 사울, 욥, 느헤미야, 히스기야, 요시야, 예레미야, 에스겔, 에스라, 세례 요한, 베드로, 스데반, 요한과 선지서, 편지들까지 17편이 새로 나와요. 이야기에서 한 번 보면 영상관에서 다시 볼 수 있어요."},{"h":"예전 영상도 새 목소리와 긴 여운으로","t":"다윗과 골리앗, 갈라진 홍해처럼 먼저 나온 영상들의 해설을 새 목소리로 바꾸고, 마지막 장면이 천천히 머물다 어두워지게 다듬었어요."},{"h":"새 장면 영상 12편","t":"아브라함, 야곱, 기드온, 삼손, 룻, 한나, 사무엘, 솔로몬, 엘리사, 에스더, 마리아, 바울의 가장 중요한 순간이 영상으로 나와요. 이야기에서 한 번 보면 로비의 영상관에서 언제든 다시 볼 수 있어요."},{"h":"모든 대사를 연기하는 새 목소리로","t":"해설과 하나님의 음성, 예수님, 그리고 인물 500여 명의 대사 6,166줄을 처음부터 다시 녹음했어요. 줄마다 그 장면의 마음에 맞게 연기하고, 같은 인물은 이야기 끝까지 같은 목소리예요."},{"h":"목소리가 없던 장에도 목소리가","t":"새로 나온 이야기들처럼 글자만 나오던 3,000여 줄에도 이제 모두 목소리가 나와요. 150장 전체를 목소리로 들을 수 있어요."},{"h":"대화가 건너뛰어지지 않아요","t":"휴대폰에서 '건너뛰기'를 화면 왼쪽 위로 옮겼어요. 대화를 연달아 눌러도 한 줄씩 차례로 넘어가요."},{"h":"목소리가 빠지지 않고 바로 나와요","t":"인터넷이 느릴 때 하나님의 음성이나 해설이 소리 없이 지나가던 문제를 고쳤어요. 아브라함, 다윗, 바울처럼 이야기 중간에 목소리가 바뀌던 인물도 한 목소리로 맞췄어요."},{"h":"장소마다 배경 소리가 들려요","t":"들판의 새와 양, 장터의 사람들, 왕궁의 발소리, 동굴의 물방울처럼 장소에 맞는 소리 19가지가 새로 들어왔어요."},{"h":"이야기가 멈추던 곳을 고쳤어요","t":"삼손 1장에서 사자를 이긴 뒤 이야기가 엉뚱하게 바뀌어 더 나아가지 못하던 문제를 고쳤어요. 음악 놀이와 뱀 놀이도 몇 번 놓치면 쉬워지고, 이야기가 이어져요."},{"h":"처음 이야기들에도 새 음악이 나와요","t":"다윗, 모세, 예수님 같은 처음 이야기들에도 장면에 맞는 새 배경음악이 나와요."},{"h":"휴대폰 화면을 더 편하게 다듬었어요","t":"소식, 설정, 도전과제, 스킨 창에서 글자나 단추가 잘리던 곳을 고쳤어요."},{"h":"무덤의 돌이 옆으로 굴러가요","t":"예수님의 '부활의 아침' 영상에서 무덤을 막은 돌이 앞으로 넘어지지 않고 왼쪽으로 굴러가도록 고쳤어요. 홍보영상의 같은 장면도 바꾸었어요."},{"h":"대화가 저절로 넘어가던 문제를 고쳤어요","t":"휴대폰에서 대화 단추를 누르면 이야기가 통째로 건너뛰어지던 곳이 있었어요. 이제 어느 장에서나 첫 대사부터 차례로 나와요."},{"h":"이야기를 성경에 더 가깝게 고쳤어요","t":"개역개정 성경에 없던 장면을 성경대로 바꾸었어요. 노아, 이삭의 혼인, 에스더와 하닥, 베들레헴의 밤, 느헤미야의 성벽 장면이 달라졌어요. 이야기를 이으려고 넣은 말에는 '성경 구절 아님' 표시가 붙어요. 말씀 카드는 성경 글자 그대로예요. 고친 대사는 다시 녹음할 때까지 자막으로 나와요."},{"h":"이제 성경 66권을 모두 이야기로 만나요","t":"새 인물 칸 '편지들'이 생겼어요. 바울과 디도, 디모데, 야고보, 유다, 요한이 되어 편지를 쓰고 나르는 다섯 장이에요. 하나님의 전신 갑주도 직접 모아 보세요. 솔로몬 이야기에는 봄 포도원의 노래 '아가'가 더해졌어요. 새 대사는 아직 자막으로 나와요."},{"h":"새 이야기에 음악과 효과음이 들어왔어요","t":"새로 생긴 장마다 장면에 어울리는 배경음악이 흐르고, 마른 뼈가 맞춰지는 소리, 반석에서 물이 솟는 소리, 나팔 소리 같은 효과음이 대사에 맞춰 나와요."},{"h":"옛 사사들과 소선지자들을 만나요","t":"옷니엘과 에훗, 입다, 둘로 나뉜 나라, 예레미야의 눈물의 노래가 들어왔어요. 새로 생긴 '소선지자들'에서는 아모스부터 말라기까지 차례로 만날 수 있어요. 새 대사는 아직 자막으로 나와요."},{"h":"빠져 있던 이야기들을 채웠어요","t":"갈대 상자의 모세, 광야의 하갈과 이스마엘, 다윗과 아비가일, 길보아의 사울, 아덴과 에베소의 바울, 다비다를 살린 베드로가 새로 들어왔어요. 예수님 이야기에는 베데스다 못, 옷자락을 만진 여인, 바디매오, 빌라도의 재판이 더해졌어요. 새 대사는 아직 자막으로 나와요."},{"h":"새 인물 6명이 들어왔어요","t":"욥, 요시야, 에스겔, 에스라, 스데반, 사도 요한을 만날 수 있어요. 마른 뼈의 골짜기와 새 예루살렘까지 새 장 18개예요. 이제 창세기부터 요한계시록까지 이야기가 이어져요. 새 대사는 아직 자막으로 나와요."},{"h":"다니엘 · 여호수아 · 요셉 · 엘리야 이야기가 길어졌어요","t":"새 장 9개가 들어왔어요. 풀무불 속의 네 사람과 큰 나무의 꿈, 아이 성과 갈렙의 산지, 고센으로 온 가족과 야곱의 축복, 나봇의 포도원을 만나 보세요. 전에 하던 진행은 그대로 남아 있어요. 새 대사는 아직 자막으로 나와요."},{"h":"홍보영상 \"그들이 온다\"를 게임에서 볼 수 있어요","t":"로비의 '영상관' 맨 앞에서 볼 수 있어요. 처음 시작한 분은 로비에 '홍보영상' 버튼이 바로 보여요. 소리를 켜고 봐 주세요."},{"h":"다윗 · 모세 · 예수님 이야기가 길어졌어요","t":"새 장 11개가 들어왔어요. 다윗은 왕이 된 뒤 솔로몬에게 왕위를 물려줄 때까지, 모세는 홍해를 건넌 뒤 느보 산까지, 예수님은 니고데모와 우물가의 여인, 비유 이야기, 나사로까지 이어져요. 전에 하던 진행은 그대로 남아 있어요. 새 대사는 아직 자막으로 나오고, 목소리는 1월에 녹음할 예정이에요."},{"h":"이야기 속에서 직접 하는 놀이","t":"만나 거두기, 들린 손, 언약궤 메기, 잃은 양 찾기, 씨 뿌리기처럼 이야기에 맞는 놀이가 나와요. 못 해도 벌은 없고, 다시 할수록 쉬워져요. 한 번 만난 놀이는 로비의 미니게임에서 바로 다시 할 수 있어요."},{"h":"말하는 사람의 얼굴이 보여요","t":"대화 창에 말하는 사람의 얼굴이 크게 나오고, 기쁨과 슬픔 같은 표정이 바뀌어요. 대화가 얼마나 남았는지도 숫자로 보여요."},{"h":"장면 영상을 인물별로, 자막과 함께","t":"주요 장면 영상 9편에 처음부터 끝까지 자막을 넣었어요. '인물 고르기'에서 인물을 누르면 그 인물의 장면 영상을 바로 다시 볼 수 있고, 영상관에도 인물 이름이 보여요. 이야기에서 한 번 본 영상부터 열려요."},{"h":"주요 장면 영상 8편이 새로 나왔어요","t":"천지창조, 노아의 홍수, 갈라진 바다, 무너진 여리고 성, 갈멜산에 내린 불, 요나와 큰 물고기, 사자 굴의 다니엘, 부활의 아침. 이야기에서 그 장면에 이르면 영상이 나와요. '건너뛰기' 버튼이나 스페이스바로 넘길 수 있고, 한 번 본 영상은 로비의 영상관에서 다시 볼 수 있어요."},{"h":"장면마다 진짜 같은 효과음이 나요","t":"천둥, 파도, 양 울음, 나팔, 무너지는 성벽, 닭 울음처럼 이야기에 나오는 소리 107가지를 새로 넣었어요. 해설이 그 말을 읽는 순간에 맞춰 소리가 나요. 목소리가 잘 들리도록 효과음은 조금 작게 깔리고, 설정에서 효과음 크기를 바꿀 수 있어요."},{"h":"본 영상을 다시 보는 영상관","t":"로비의 '영상관'에서 이야기 속에서 본 영상을 언제든 다시 볼 수 있어요. 아직 못 본 영상은 잠겨 있고, 이야기에서 보면 열려요."},{"h":"인물이 나이를 먹으면 목소리도 바뀌어요","t":"소년 다윗, 어린 시절과 중년·노년의 사무엘, 소년 이삭과 눈이 어두워진 노년의 이삭, 늙은 야곱·아브라함·여호수아·다니엘·바울·예레미야까지, 이야기 속 나이에 맞는 목소리로 다시 녹음했어요."},{"h":"중요한 장면의 연기를 다시 했어요","t":"국어책 읽듯 밋밋하던 외침과 고백, 갑자기 튀던 해설을 다시 녹음했어요. '속으로', '울며' 같은 지문을 목소리가 소리 내어 읽던 것도 모두 고쳤어요."},{"h":"인물 성격에 맞게 목소리를 다시 맞췄어요","t":"인물마다 나이와 성격을 정리하고 목소리 높낮이를 재서 다시 배역했어요. 삼손은 굵고 힘 있게, 노년의 사무엘은 깊고 묵직하게, 어린 사무엘은 아이 목소리로, 한나는 차분한 어른 목소리로, 천사는 맑고 단정한 목소리로 바뀌었어요. 엘리사·솔로몬·여호수아·세례 요한 등 82곳을 고쳤고, 한 이야기 안에서 서로 다른 사람이 같은 목소리로 들리던 것도 정리했어요."},{"h":"성우 목소리가 완전히 새로워졌어요","t":"모든 대사(약 3,100줄)를 감정 연기를 하는 AI 성우 목소리로 다시 녹음했어요. 해설은 깊고 힘 있는 목소리로, 하나님의 음성은 성전에 울리듯 낮고 웅장하게, 예수님은 따뜻하고 무게 있는 목소리로 바꿨어요. 인물마다 한 목소리를 끝까지 써서 누가 말하는지 바로 알 수 있어요."},{"h":"전체 화면과 대화 건너뛰기","t":"로비 위쪽과 설정 창에 '전체 화면' 버튼이 생겼어요(PC는 F11도 돼요). 스페이스바나 '건너뛰기' 버튼을 누르면 대화를 통째로 건너뛰어요. 건너뛰기 버튼은 이제 모든 대화에 나와요. 한 줄씩 넘길 때는 Enter 키나 화면을 누르면 되고, 성우 목소리가 나오는 중에도 바로 넘어가요."},{"h":"홈 화면에 설치해서 앱처럼","t":"로비 위쪽의 '설치' 버튼을 누르면 홈 화면에 아이콘이 생기고, 주소창 없이 전체 화면으로 열려요. 아이폰은 Safari의 공유 버튼에서 '홈 화면에 추가'를 누르면 돼요. 업데이트는 지금처럼 자동으로 받아요."},{"h":"폰·태블릿 화면 맞춤과 부드러움","t":"아이폰 SE부터 Pro Max, 갤럭시 S·A·플립·폴드, 아이패드·갤럭시탭, PC까지 화면 31가지로 확인했어요. 세로 폰에서 지명 글자가 임무 창과 겹치던 것, 가로 아이폰에서 '자동 저장' 표시가 겹치던 것, 긴 폰에서 위아래가 까맣게 비던 것을 고쳤어요. 느린 기기에서는 화질을 스스로 조절해 더 부드럽게 움직여요."},{"h":"목소리를 인물에 맞게 다시 맞췄어요","t":"예수님 목소리를 따뜻하고 차분한 높이로 바꿨어요. 지나치게 낮던 목소리들을 올리고, 같은 인물은 어느 이야기에서나 같은 목소리로 나오게 했어요."},{"h":"새 로비 화면과 모으는 재미","t":"첫 화면이 로비로 바뀌었어요. 달란트를 모아 스킨(124가지), 말씀 카드(성경 66권), 인물 카드를 모으고, 도전과제 50개와 새 미니게임 3개(말씀 순서 맞추기, 성경 퀴즈, 방주 동물 짝 찾기)를 즐겨 보세요. 매일 '오늘의 말씀'도 받을 수 있어요."},{"h":"저장 백업","t":"상점의 '저장 백업'에서 코드를 복사해 두면 다른 기기로 진행을 옮길 수 있어요. 로그인은 필요 없어요."},{"h":"새 인물 6명이 들어왔어요","t":"드보라, 사무엘, 엘리사, 예레미야, 세례 요한, 베드로. 인물마다 3장씩, 모두 18장이 새로 생겼어요. 이제 30명, 90장이에요."},{"h":"역사 모드에도 성경 순서대로","t":"드보라는 기드온 앞, 사무엘은 한나 다음, 엘리사는 엘리야 다음, 예레미야는 다니엘 앞, 세례 요한은 신약의 처음, 베드로는 예수님 다음에 이어져요."},{"h":"인물 목록을 성경 순서로","t":"인물 모드의 목록도 아담부터 성경 순서로 정리했어요. 새 인물에는 NEW 표시가 붙어 있어요."}],"newHeroes":["deborah","samuel","elisha","jeremiah","baptist","peter"]};
 const FB_CFG=null;
 /* ================= extra: 창조 장면 연출 + 평가 창 ================= */
 /* --- 창조 연출: 에덴 무대 위에 덮개를 그려, 날마다 한 겹씩 드러낸다 --- */
@@ -25497,6 +25583,7 @@ function lbRender(){const S=mStats();const bg=MT_BGS.find(b=>b.id===MS.bg)||MT_B
   const ready=mAchReady(S);const fresh=S.cl.length<2&&!lbMore;
   item('인물 고르기',S.H.length+'명',()=>{lbPick=true;lbSync();});
   item('역사 모드','성경 순서',()=>{try{openHist();}catch(e){}});
+  item('권별 이야기','성경 66권',()=>{try{openShelf();}catch(e){}});
   item('미니게임','놀이 '+(3+MG_STORY.length+miniStoryList().length)+'개',()=>mpOpen('mini'));
   if(fresh)item('홍보영상','약 1분 37초',()=>playPromo());
   if(fresh)item('더 보기','도전과제 · 컬렉션 · 스킨',()=>{lbMore=true;lbRender();});
@@ -25664,6 +25751,146 @@ function mpOpenNote(h,t){MPS={k:'note'};MP.hidden=false;$('mp-tabs').textContent
 
 /* 처음 실행: 이미 한 것 소급, 로비 띄우기 */
 mSync(true);setTimeout(lbSync,0);
+
+/* ================= 권별 이야기: 성경 66권 책장 (2027-01-01) =================
+   메인 화면의 "권별 이야기" → 책장(#shelf) → 책등을 누르면 책이 나와 펼쳐짐(#bko) → 책 소개와 이야기 목록 → 이야기 소개 → 게임 시작.
+   - 권 목록·한 줄 소개·대표 말씀은 MC_BOOKS(meta/data.js), 장과 권의 짝은 mChBooks(말씀 카드와 같은 표)에 SHELF_ADD를 더한 것.
+   - 한 장이 여러 권에 걸치면 그 권들에 모두 꽂힌다(예: 십자가와 부활은 복음서 네 권 모두). 진행 수는 장을 한 번만 센다.
+   - 저장은 그대로(cleared). 어느 책이든 바로 시작할 수 있다. 끝나면 같은 책의 다음 이야기로 이어진다(shelfRun).
+   - 역사 모드·인물 모드는 건드리지 않는다. */
+var shelfRun='';
+const SHELF_ADD={111:'마태복음',112:'마태복음',113:'누가복음',121:'누가복음|요한복음',122:'마태복음|요한복음',123:'마가복음',261:'열왕기상',
+  282:'마태복음|요한복음',283:'요한복음',291:'누가복음|요한복음',292:'누가복음|마태복음',381:'역대하',382:'역대하',402:'에스라',
+  421:'누가복음|요한복음',422:'사도행전',431:'고린도전서',433:'골로새서'};
+const SHELF_COL={'0율법서':['#7c2b2b','#4a1616'],'0역사서':['#6a4a22','#3c2810'],'0시가서':['#2f4f8a','#182c52'],'0대선지서':['#5b3a84','#34204e'],'0소선지서':['#2b6c64','#153e3a'],
+  '1복음서':['#9c3232','#5a1a1a'],'1역사서':['#3f6c46','#223e28'],'1바울 서신':['#2c4478','#172648'],'1일반 서신':['#6c4a88','#3c2850'],'1예언서':['#3a3440','#1c1822']};
+let SHELF=null;
+function shelfBooksOf(n){const h=CHAPTERS[n].hero,a=(((typeof mChBooks==='function'&&mChBooks(h))||{})[n]||'').split('|').filter(Boolean);
+  (SHELF_ADD[n]||'').split('|').forEach(b=>{if(b&&!a.includes(b))a.push(b);});return a;}
+function shelfBuild(){if(SHELF)return SHELF;const idx={};
+  SHELF=MC_BOOKS.map((b,i)=>{const o={i,name:b[0],nt:b[1],cat:b[2],verse:b[3],ref:b[4],sum:b[5],chs:[]};idx[b[0]]=o;return o;});
+  const pos={};HIST_ORDER.forEach((o,i)=>pos[o.n]=i);let last=HIST_ORDER.length;
+  const all=[];Object.keys(HEROES).forEach(h=>(HEROES[h].chapters||[]).forEach(n=>{if(CHAPTERS[n])all.push(n);}));
+  /* 역사 모드에 없는 장(편지들)은 바울 이야기 바로 뒤 */
+  const paulEnd=Math.max(-1,...HIST_ORDER.map((o,i)=>o.hero==='paul'?i:-1));
+  all.forEach(n=>{if(pos[n]==null)pos[n]=(paulEnd>=0?paulEnd:last)+.001*(++last);});
+  all.sort((a,b)=>pos[a]-pos[b]);
+  /* 그 장의 성경 구절(ref) 가운데 이 책이 차지하는 몫. 몫이 작으면(25% 미만) "다른 이야기 속에 함께 나오는 장면"으로 뒤에 둔다 */
+  const cnt={},tot={};const take=(n,r)=>{if(typeof r!=='string')return;const m=/^\s*([가-힣]+)\s*\d/.exec(r);if(!m||!idx[m[1]])return;(cnt[n]=cnt[n]||{})[m[1]]=(cnt[n][m[1]]||0)+1;tot[n]=(tot[n]||0)+1;};
+  try{QUESTS.forEach(q=>take(q.ch,q.ref));const walk=(n,L)=>{for(const l of L||[])if(Array.isArray(l)){take(n,l[2]);if(Array.isArray(l[4]))for(const c of l[4])if(c&&c.say)walk(n,c.say);}};
+    for(const n in STORY.ch)for(const st of STORY.ch[n].steps){walk(+n,st.intro);walk(+n,st.lines);}}catch(e){}
+  const share=(n,b)=>tot[n]?((cnt[n]||{})[b]||0)/tot[n]:1;
+  all.forEach(n=>{const bs=shelfBooksOf(n),top=Math.max(...bs.map(b=>share(n,b)));bs.forEach(b=>{const B=idx[b];if(!B||B.chs.includes(n))return;B.chs.push(n);if(share(n,b)<.25&&share(n,b)<top)(B.minor=B.minor||[]).push(n);});});
+  SHELF.forEach(B=>{const mi=B.minor||[];if(mi.length===B.chs.length)B.minor=[];else B.chs=B.chs.filter(n=>!mi.includes(n)).concat(mi);B.minor=B.minor||[];});
+  SHELF.all=all;return SHELF;}
+function shelfNextCh(n){const b=shelfBuild().find(x=>x.name===shelfRun);if(!b)return 0;const i=b.chs.indexOf(n);return i>=0&&i<b.chs.length-1?b.chs[i+1]:0;}
+function shelfGo(n){const keep=shelfRun;histRun=false;window.__sg=1;shelfRun=keep;$('shelf').hidden=true;$('bko').hidden=true;document.body.classList.remove('shelf-on');startChapter(n,false);}
+/* 장이 끝났을 때: 이 책의 마지막 이야기였으면 "책장으로" 단추를 보여 준다 */
+function shelfEnd(n){const b=$('e-shelf');if(!b)return;b.hidden=!shelfRun;}
+(function(){
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const btn=(c,x,fn)=>{const b=el('button',c,x);b.type='button';b.addEventListener('click',e=>{try{audioInit();SFX.click();}catch(_){}fn(e);});return b;};
+  const sv=el('div');sv.id='shelf';sv.hidden=true;sv.setAttribute('role','dialog');sv.setAttribute('aria-label','권별 이야기');document.body.appendChild(sv);
+  const bo=el('div');bo.id='bko';bo.hidden=true;bo.setAttribute('role','dialog');bo.setAttribute('aria-modal','true');document.body.appendChild(bo);
+  const calm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+  const wide=()=>innerWidth>=700;
+  const cleared=()=>{try{return loadSave().cleared||[];}catch(e){return [];}};
+  let cur=null,lastSpine=null,busy=false;
+  const MEM='fh_shelf';const mem=()=>{try{return JSON.parse(localStorage.getItem(MEM)||'{}');}catch(e){return {};}};const setMem=o=>{try{localStorage.setItem(MEM,JSON.stringify(o));}catch(e){}};
+
+  /* ---------- 책장 ---------- */
+  function openShelf(focusBook){const S=shelfBuild(),cl=cleared();if(typeof keys!=='undefined')keys.clear();
+    sv.textContent='';const w=el('div','sf-wrap');
+    const head=el('div','sf-head');const ht=el('div');ht.append(el('h2','sf-h','권별 이야기'),el('div','sf-sub','창세기부터 요한계시록까지, 성경 66권 책장이에요. 책을 누르면 펼쳐져요.'));
+    head.append(ht,btn('btn ghost sf-x','닫기',closeShelf));w.appendChild(head);
+    const done=S.all.filter(n=>cl.includes(n)).length,full=S.filter(b=>b.chs.length&&b.chs.every(n=>cl.includes(n))).length;
+    w.appendChild(el('div','sf-prog',`마친 이야기 ${done} / ${S.all.length} · 다 읽은 책 ${full} / 66`));
+    [[0,'구약','39권'],[1,'신약','27권']].forEach(([t,name,cnt])=>{
+      const cs=el('section','sf-case');const pl=el('div','sf-plate');pl.append(el('b','',name),el('span','',cnt));cs.appendChild(pl);
+      const row=el('div','sf-row');let cat='';
+      S.filter(b=>b.nt===t).forEach(b=>{
+        if(b.cat!==cat){cat=b.cat;const c=el('div','sf-cell sf-cat');c.appendChild(el('span','',cat));row.appendChild(c);}
+        const col=SHELF_COL[b.nt+b.cat]||['#6a4a22','#3c2810'],k=b.chs.filter(n=>cl.includes(n)).length,all=b.chs.length&&k===b.chs.length;
+        const cell=el('div','sf-cell');const s=el('button','sf-sp'+(all?' done':'')+(b.name.length>=6?' long':''));s.type='button';s.dataset.book=b.name;
+        s.style.setProperty('--c1',col[0]);s.style.setProperty('--c2',col[1]);
+        s.style.setProperty('--dh',[0,-9,5,-4,8,-13,3,-7][b.i%8]+'px');s.style.setProperty('--dw',(b.chs.length>=8?6:b.chs.length>=3?3:0)+'px');
+        s.setAttribute('aria-label',`${b.name}, 이야기 ${b.chs.length}개 중 ${k}개 마침`);
+        s.append(el('span','sf-n',b.name));const p=el('i','sf-p');p.style.setProperty('--k',b.chs.length?k/b.chs.length:0);s.appendChild(p);if(all)s.appendChild(el('i','sf-seal','✓'));
+        s.addEventListener('click',()=>{try{audioInit();SFX.page();}catch(_){}openBook(b,s);});cell.appendChild(s);row.appendChild(cell);});
+      cs.appendChild(row);w.appendChild(cs);});
+    w.appendChild(el('div','sf-foot','같은 이야기가 여러 책에 함께 나오기도 해요. 어느 책에서 마쳐도 모두 같이 기록돼요.'));
+    sv.appendChild(w);sv.hidden=false;document.body.classList.add('shelf-on');
+    const f=focusBook&&sv.querySelector('.sf-sp[data-book="'+focusBook+'"]');if(f){try{f.scrollIntoView({block:'center'});}catch(e){}f.focus({preventScroll:true});}else{sv.scrollTop=0;const x=sv.querySelector('.sf-x');if(x)x.focus({preventScroll:true});}}
+  function closeShelf(){sv.hidden=true;bo.hidden=true;document.body.classList.remove('shelf-on');cur=null;try{if(typeof lbSync==='function')lbSync();}catch(e){}}
+
+  /* ---------- 펼친 책 ---------- */
+  function hero(n){return HEROES[CHAPTERS[n].hero];}
+  function bridgeOf(n){const o=HIST_ORDER.find(x=>x.n===n);if(!o||o.ci!==0)return '';const g=HIST[o.ei].groups[o.gi];return g&&g.bridge||'';}
+  function drawHero(cv,h){try{const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);const keep=C;C=g;g.save();g.translate(cv.width/2,cv.height-10);g.scale(cv.height/62,cv.height/62);try{drawPerson(0,0,Object.assign({},heroCardLook(h),{face:'down'}));}catch(e){}g.restore();C=keep;}catch(e){}}
+  function nextOf(b,cl){return b.chs.find(n=>!cl.includes(n));}
+  function pageIntro(b,cl,story){const d=el('div','bk-intro');const ord=(b.nt?'신약':'구약')+' · '+b.cat+' · 성경 '+(b.i+1)+'번째 책';
+    d.append(el('div','bk-k',ord),el('h2','bk-h',b.name),el('p','bk-sum',b.sum));
+    const q=el('blockquote','bk-v',b.verse);q.appendChild(el('cite','',b.ref));d.appendChild(q);
+    const k=b.chs.filter(n=>cl.includes(n)).length;d.appendChild(el('div','bk-pg',`이야기 ${b.chs.length}개 · ${k}개 마침`));
+    const n=nextOf(b,cl),first=b.chs[0];
+    const go=story!=null?btn('btn bk-go','이야기 시작',()=>startStory(b,story)):btn('btn bk-go',n==null?'처음부터 다시 보기':(k?'이어서 하기':'이야기 시작'),()=>showStory(b,n==null?first:n));
+    go.appendChild(el('span','bk-gs',CHAPTERS[story!=null?story:(n==null?first:n)].title));d.appendChild(go);return d;}
+  function startStory(b,n){shelfRun=b.name;setMem({book:b.name});shelfGo(n);}
+  function pageList(b,cl){const d=el('div','bk-list');d.appendChild(el('div','bk-lh','이 책의 이야기'));
+    b.chs.forEach((n,i)=>{const c=CHAPTERS[n],ok=cl.includes(n);if(b.minor.length&&n===b.minor[0])d.appendChild(el('div','bk-lh bk-lh3','다른 이야기 속에 함께 나오는 장면'));const r=btn('bk-st'+(ok?' ok':''),'',()=>showStory(b,n));
+      const mid=el('span','bk-sm');mid.append(el('span','bk-stt',c.title),el('span','bk-sts',hero(n).name+' '+c.num+'장 · '+c.sub));
+      r.append(el('span','bk-no',String(i+1)),mid,el('span','bk-ok',ok?'✓':''));d.appendChild(r);});
+    return d;}
+  function pageStory(b,n){const c=CHAPTERS[n],H=hero(n),i=b.chs.indexOf(n),ok=cleared().includes(n);const d=el('div','bk-story');
+    d.appendChild(el('div','bk-k',`${b.name} · 이야기 ${i+1} / ${b.chs.length}`));
+    const top=el('div','bk-top');const cv=el('canvas','bk-hero');cv.width=120;cv.height=150;top.appendChild(cv);
+    const tt=el('div');tt.append(el('h3','bk-sh',c.title),el('div','bk-who',H.name+' 이야기 · 제'+c.num+'장'+(ok?' · 마친 이야기':'')));top.appendChild(tt);d.appendChild(top);
+    const br=bridgeOf(n);if(br)d.appendChild(el('p','bk-br',br));
+    const chips=el('div','bk-chips');String(c.sub||'').split('·').map(s=>s.trim()).filter(Boolean).forEach(s=>chips.appendChild(el('span','',s)));
+    if(chips.childNodes.length){d.appendChild(el('div','bk-lh2','이 이야기에 나오는 장면'));d.appendChild(chips);}
+    try{const e=END[n];if(e&&e.v){d.appendChild(el('div','bk-lh2','이 이야기의 말씀'));const q=el('blockquote','bk-v',e.v);q.appendChild(el('cite','',e.c||''));d.appendChild(q);}}catch(_){}
+    const oth=shelfBooksOf(n).filter(x=>x!==b.name);if(oth.length)d.appendChild(el('div','bk-oth','함께 나오는 책 · '+oth.join(', ')));
+    const go=btn('btn bk-start','이야기 시작',()=>startStory(b,n));d.appendChild(go);
+    d.appendChild(btn('btn ghost bk-back','이야기 목록으로',()=>render(b,null)));
+    setTimeout(()=>{drawHero(cv,CHAPTERS[n].hero);},0);return d;}
+  function showStory(b,n){render(b,n);}
+  function render(b,story,closed){cur={b,story};const cl=cleared(),W=wide();bo.textContent='';
+    const col=SHELF_COL[b.nt+b.cat]||['#6a4a22','#3c2810'];
+    const bar=el('div','bk-bar');bar.append(btn('btn ghost bk-x','책장으로',closeBook));bo.appendChild(bar);
+    const bk=el('div','sbk'+(W?' two':' one')+(closed?'':' open'));bk.style.setProperty('--c1',col[0]);bk.style.setProperty('--c2',col[1]);
+    const L=el('div','bk-page bk-l'),R=el('div','bk-page bk-r');
+    if(W){L.appendChild(pageIntro(b,cl,story));R.appendChild(story!=null?pageStory(b,story):pageList(b,cl));bk.append(L,R);}
+    else{if(story!=null)R.appendChild(pageStory(b,story));else{R.appendChild(pageIntro(b,cl));R.appendChild(pageList(b,cl));}bk.append(R);}
+    const cover=el('div','bk-cover'),cf=el('div','bk-cf');cf.append(el('span','bk-ck',(b.nt?'신약':'구약')+' · '+b.cat),el('span','bk-cn',b.name),el('span','bk-cl',''));cover.append(cf,el('div','bk-cb'));bk.appendChild(cover);
+    bo.appendChild(bk);bo.hidden=false;bo.scrollTop=0;R.scrollTop=0;
+    const f=bo.querySelector(story!=null?'.bk-start':'.bk-go');if(f)f.focus({preventScroll:true});return {bk,cover};}
+  function openBook(b,spine){if(busy)return;lastSpine=spine||null;setMem({book:b.name});const {bk,cover}=render(b,null,true);
+    if(calm()||!bk.animate){bk.classList.add('open');return;}
+    busy=true;const done=()=>{busy=false;bk.classList.add('open');};
+    try{
+      const W=wide(),cr=cover.getBoundingClientRect(),kr=bk.getBoundingClientRect();
+      let fly=null;
+      if(spine){const sr=spine.getBoundingClientRect();spine.classList.add('out');setTimeout(()=>spine.classList.remove('out'),900);
+        const ox=cr.left-kr.left,sx=sr.width/cr.width,sy=sr.height/cr.height,dx=sr.left-cr.left,dy=sr.top-cr.top;
+        bk.style.transformOrigin=ox+'px 0px';
+        fly=bk.animate([{transform:`translate(${dx}px,${dy-18}px) scale(${sx},${sy})`,opacity:.9},{transform:'translate(0,0) scale(1,1)',opacity:1}],{duration:640,easing:'cubic-bezier(.2,.8,.2,1)'});}
+      bo.animate([{backgroundColor:'rgba(8,5,2,0)'},{backgroundColor:'rgba(8,5,2,.9)'}],{duration:420,fill:'none'});
+      const flip=()=>{try{SFX.page();}catch(_){}bk.classList.add('opening');
+        const a=cover.animate(W?[{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}]:[{transform:'rotateY(0deg)',opacity:1},{transform:'rotateY(-108deg)',opacity:0}],{duration:W?900:720,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
+        a.onfinish=done;a.oncancel=done;};
+      if(fly){fly.onfinish=()=>setTimeout(flip,180);fly.oncancel=done;}else setTimeout(flip,200);
+      setTimeout(()=>{if(busy)done();},3200);
+    }catch(e){done();}}
+  function closeBook(){bo.hidden=true;bo.textContent='';const b=cur&&cur.b;cur=null;busy=false;openShelf(b&&b.name);}
+  window.openShelf=openShelf;
+
+  /* ---------- 들어가는 곳: 인물 고르는 화면의 단추 + 장이 끝난 화면의 "책장으로" ---------- */
+  const md=document.querySelector('#title .modes');if(md){const b=el('button','', '권별 이야기');b.type='button';b.id='mode-shelf';md.appendChild(b);b.addEventListener('click',()=>{try{audioInit();SFX.click();}catch(_){}openShelf(mem().book);});}
+  const ag=$('again');if(ag&&ag.parentNode){const b=el('button','btn ghost','책장으로 돌아가기');b.type='button';b.id='e-shelf';b.hidden=true;ag.parentNode.insertBefore(b,ag);
+    b.addEventListener('click',()=>{try{audioInit();SFX.click();}catch(_){}const name=shelfRun;goTitle();shelfRun='';openShelf(name);const bk=shelfBuild().find(x=>x.name===name);if(bk)setTimeout(()=>{const s=sv.querySelector('.sf-sp[data-book="'+name+'"]');openBook(bk,s);},60);});}
+  ['keydown','keyup'].forEach(ev=>[sv,bo].forEach(x=>x.addEventListener(ev,e=>{e.stopPropagation();if(ev==='keydown'&&e.key==='Escape'){if(!bo.hidden){if(cur&&cur.story!=null)render(cur.b,null);else closeBook();}else closeShelf();}})));
+  addEventListener('resize',()=>{if(!bo.hidden&&cur&&!busy){const o=cur;render(o.b,o.story);}});
+})();
 
 /* ================= loop ================= */
 {const sv=loadSave();const cl=x=>Math.min(1,Math.max(0,+x));if(sv.vol){musicVol=cl(sv.vol.m);sfxVol=cl(sv.vol.s);if(sv.vol.v!=null)voiceVol=cl(sv.vol.v);if(sv.vol.vm2==='rec'||sv.vol.vm2==='blip')voiceMode=sv.vol.vm2;else if(sv.vol.vm==='blip')voiceMode='blip';if(typeof sv.vol.mv==='string')voiceM=sv.vol.mv;if(typeof sv.vol.fv==='string')voiceF=sv.vol.fv;if(sv.vol.mp!=null)maleP=cl(sv.vol.mp);}else if(sv.sound===1){musicVol=0;}else if(sv.sound===2){musicVol=0;sfxVol=0;}if(musicVol>0)lastMv=musicVol;if(sfxVol>0)lastSv=sfxVol;if(voiceVol>0)lastVv=voiceVol;}
