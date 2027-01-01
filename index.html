@@ -708,6 +708,12 @@ body.lobby-on #title{visibility:hidden}
 .lb-mi:last-child:nth-child(even){grid-column:1/-1}
 
 .vd-h{padding:0 14px;font-size:13px;line-height:1.4;color:#e8c27a}
+/* 거의 정사각형 화면 (펼친 폴드 · 가로 태블릿): 가운데 인물 자리가 좁아져 눌리지 않게 칸을 비율로 나눈다 */
+#lb-hero{object-fit:contain;object-position:50% 100%}
+@media (min-width:861px) and (max-width:1240px) and (min-height:561px){
+  .lobby{grid-template-columns:minmax(0,1.12fr) minmax(0,.95fr) minmax(0,1fr);gap:16px 18px}
+  .lb-hn{font-size:25px}.lb-mi{padding:0 12px;gap:6px}.lb-count{gap:14px}
+}
 
 /* ===== 권별 이야기: 책장(#shelf)과 펼친 책(#bko) ===== */
 .modes{flex-wrap:wrap}.modes button{min-width:30%;white-space:nowrap}
